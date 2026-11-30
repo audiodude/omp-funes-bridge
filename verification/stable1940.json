@@ -1,0 +1,300 @@
+{
+  "date": "2026-11-30",
+  "assistance": "Claude",
+  "omp": {
+    "version": "19.4.0",
+    "build": "stock upstream v19.4.0 release binary installed by the user with omp update",
+    "upstream_tag_commit": "b28a3d938d",
+    "checks": {
+      "binary": {
+        "version": "omp/19.4.0",
+        "sha256": "2f1c455f5c29d349608971fbb0f2b188e94868924fd447ef5107ac43209463f5",
+        "probe_path": "/home/tmoney/.bun/bin/omp (matches the GitHub release asset digest)"
+      },
+      "smoke_test": "ok"
+    },
+    "consumer_relevant_changes": "19.2.0: --no-tools can no longer be combined with -e/--extension (probe invocations dropped --no-tools). 19.1.0: MCP servers run in the omp worker daemon (shared, lazy start, idle stop); discoverMCPServers is still exported. Session headers gain optional origin/inheritedThroughEntryId/forkBaseline; tool-approval records are custom entries. Bridge imports (getAgentDir, getSessionsDir, getActiveProfile, VERSION, extension events, registerCommand) unaffected.",
+    "source": "installed by the user via omp update before this refresh; not modified",
+    "fork_status": "custom fork not built, installed or modified"
+  },
+  "omp_update_used": true,
+  "funes": {
+    "branch": "update-stable1940",
+    "revision": "07fa0e5e8d8f6be947292231efeb64e5e5f41b1e",
+    "docs_commit": "cd31882",
+    "upstream_main": "851fa8d (15 commits merged as e3d33a2 before the pinned revision)",
+    "base": "update-stable1901 (e7c7918)",
+    "fork_fixes": [
+      "kept GitHub Releases as the only distribution target (upstream HF bucket publish step and bucket imports not adopted)",
+      "kept the OMP index error path and local-source dispatch in main; upstream configure_hf_home (no-op off Windows) runs after the source early return",
+      "kept the index-time scanner batching test with upstream cross-platform scanner stub",
+      "accepted upstream deletion of docs/automation.md"
+    ],
+    "cargo_update_packages": 44,
+    "omp_reader": "unchanged; 1,290-source snapshot same outcomes as fc3aac56 apart from one live transcript (31 unknown_content_schema)",
+    "tests": {
+      "passed": 446,
+      "suites": 46,
+      "install_script": "scripts/test-install.sh passes under /bin/sh (run outside the harness shell builtins)"
+    },
+    "fmt": "pass",
+    "clippy": "pass (default and onnx)",
+    "installed_executable": "/home/tmoney/.local/lib/funes-source/07fa0e5e8d8f6be947292231efeb64e5e5f41b1e/funes",
+    "sha256": "644456fdeecf3215933c0ea447e381a3ceeef64a60f78c542bbe17f4c120424a",
+    "capabilities_revision_verified": true,
+    "probe_builds": "all probes ran against 07fa0e5e8d8f6be947292231efeb64e5e5f41b1e"
+  },
+  "bridge": {
+    "pi_utils": "19.4.0",
+    "coding_agent_peer": "19.4.0",
+    "config_tests_passed": 3,
+    "native_root_resolution_cases": 8,
+    "installer_safeguards": {
+      "staleBuildRejectedBeforeWrites": true,
+      "repeatableInstall": true,
+      "repeatableRemoval": true,
+      "unrelatedMcpAndBackendPreserved": true,
+      "transcriptsAndDerivedMemoryPreserved": true,
+      "symlinkAgentWorks": true,
+      "externalSourceSymlinkNotEnrolled": true,
+      "customRootsRequireEnrollment": true,
+      "conflictingOwnershipRejected": true
+    },
+    "benchmark": {
+      "fixtureSessions": 12,
+      "sessions": 12,
+      "sources": 12,
+      "completedMessages": 48,
+      "chunks": 48,
+      "backfillMs": 10588.787392,
+      "duringBackfillMs": 807.9917790000009,
+      "pendingAtArrivalCoverage": 12,
+      "warmUpdateMs": 10268.08455,
+      "reopenMs": 1786.4734329999992,
+      "maxIndexerRssKiB": 329604,
+      "maxFunesRssKiB": 329604,
+      "maxBridgeRssBytes": 85348352,
+      "eventLoopP95Ms": 0.154495,
+      "eventLoopP99Ms": 0.543743,
+      "events": [
+        {
+          "at": 0.09555000000000291,
+          "phase": "checking",
+          "operation": "discover",
+          "pending": 0
+        },
+        {
+          "at": 1405.307988,
+          "phase": "never-indexed",
+          "operation": "idle",
+          "pending": 12
+        },
+        {
+          "at": 1406.6671039999997,
+          "phase": "never-indexed",
+          "operation": "index",
+          "pending": 12
+        },
+        {
+          "at": 2616.788169,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 11
+        },
+        {
+          "at": 2617.0536479999996,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 11
+        },
+        {
+          "at": 3246.236697,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 10
+        },
+        {
+          "at": 3246.4406910000002,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 10
+        },
+        {
+          "at": 3888.2646979999995,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 9
+        },
+        {
+          "at": 3888.442762,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 9
+        },
+        {
+          "at": 4665.857214,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 8
+        },
+        {
+          "at": 4666.012185,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 8
+        },
+        {
+          "at": 5435.345353000001,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 7
+        },
+        {
+          "at": 5435.494995000001,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 7
+        },
+        {
+          "at": 6179.7570909999995,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 6
+        },
+        {
+          "at": 6179.914426000001,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 6
+        },
+        {
+          "at": 6917.219695,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 5
+        },
+        {
+          "at": 6917.351122,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 5
+        },
+        {
+          "at": 7635.983513000001,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 4
+        },
+        {
+          "at": 7636.142682,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 4
+        },
+        {
+          "at": 8373.03269,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 3
+        },
+        {
+          "at": 8373.209512,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 3
+        },
+        {
+          "at": 9125.602516,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 2
+        },
+        {
+          "at": 9125.746006000001,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 2
+        },
+        {
+          "at": 9836.075788,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 1
+        },
+        {
+          "at": 9836.22035,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 1
+        },
+        {
+          "at": 10572.230077,
+          "phase": "current",
+          "operation": "idle",
+          "pending": 0
+        },
+        {
+          "at": 20574.83981,
+          "phase": "catching-up",
+          "operation": "idle",
+          "pending": 2
+        },
+        {
+          "at": 20574.994781,
+          "phase": "catching-up",
+          "operation": "index",
+          "pending": 2
+        }
+      ],
+      "note": "PROBE_SESSIONS=9 PROBE_MESSAGES=4, 1-min load 5.9 (concurrent Funes test build and reader-health pass)"
+    },
+    "startup": "EXISTING_INDEX_STARTUP_PASS",
+    "searchable": {
+      "reopen": "searchableMs 3022.1, pendingArchiveSources 0",
+      "running": "searchableMs 9483.9, pendingArchiveSources 0",
+      "note": "both passed on the first attempt"
+    },
+    "native_mcp_live_reader": "PATCHED_NATIVE_MCP_LIVE_READER_PASS",
+    "lifecycle": {
+      "complete": "LIFECYCLE_COMPLETE_PASS",
+      "abort": "LIFECYCLE_ABORT_PASS",
+      "note": "both passed on the first attempt"
+    },
+    "faults": "partial tail, idempotence, concurrent writer exit 75, live reader during writer, interrupted and final-arrival recovery all passed (separate 5-session fixture root; final chunks 276)",
+    "retries": "6 automatic attempts, persistent failure surfaced, manual retry works (PROBE_CONFIG was the main root funes-bridge.json written by the benchmark)",
+    "isolation": "All probe roots, agent dirs, memory homes, HOME and HF_HOME under fresh /tmp directories via env -i with DO_NOT_TRACK=1 (HF_HOME seeded with only the three Funes models), removed afterwards",
+    "probe_changes": [
+      "probes/roots.ts, benchmark.ts, faults.ts, searchable.ts and the SPEC fixture command drop --no-tools: OMP 19.2.0 rejects --no-tools combined with -e/--extension"
+    ]
+  },
+  "actomasto": {
+    "branch": "update-stable1940",
+    "tests_passed": 434,
+    "funes_revision": "07fa0e5e8d8f6be947292231efeb64e5e5f41b1e",
+    "lock_changed": true
+  },
+  "activation": {
+    "bridge_reinstalled": true,
+    "funes_bin": "/home/tmoney/.local/lib/funes-source/07fa0e5e8d8f6be947292231efeb64e5e5f41b1e/funes",
+    "other_mcp_entries_unchanged": true,
+    "actomasto_units": "update-stable1940 worktree (unit files, config.toml, briefings.json and refresh wrapper repointed)",
+    "collector": "left stopped and disabled: paused by the user; the user chose on 2026-11-30 to keep Actomasto and the source-refresh timer paused",
+    "source_refresh": {
+      "result": "success (one manual run of ~/.local/lib/funes-source/refresh-actomasto; timer left disabled)",
+      "sources": 1322
+    },
+    "memory": {
+      "chunks_before": 18944,
+      "sessions_before": 1203,
+      "chunks": 18954,
+      "sessions": 1205,
+      "note": "the bridge had refused OMP 19.4.0 on the version pin; a fresh 19.4.0 session resumed indexing"
+    },
+    "live_recall": true,
+    "fresh_session_spawned_new_funes_mcp": "true; under 19.4.0 the funes mcp process is a child of the omp worker daemon (omp __omp_worker_daemon), while funes index runs are children of the session",
+    "briefings_sent": false,
+    "backups": "~/.local/state/omp-funes-updates/stable1940/"
+  },
+  "hugging_face_publishing": false,
+  "memory_uploads_or_remote_binding": false
+}

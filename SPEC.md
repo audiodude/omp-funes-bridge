@@ -111,12 +111,12 @@ verification records below are not evidence for this new cutover.
 
 ### Pinned build
 
-- OMP `19.0.1`, upstream commit `f40f335845` (stable release tag `v19.0.1`),
+- OMP `19.4.0`, upstream commit `b28a3d938d` (stable release tag `v19.4.0`),
   installed as the stock upstream release binary; the custom OMP fork is no
   longer installed.
 - Funes is pinned by the full committed SHA in `src/config.ts` (`FUNES_REVISION`).
   The maintained source is `https://github.com/audiodude/funes.git`; revision
-  `fc3aac564e0ed94637cafe4c0183afc16a7b05ab` is the required build revision.
+  `07fa0e5e8d8f6be947292231efeb64e5e5f41b1e` is the required build revision.
   Build it using the commands below or `bun run build:funes`.
   Build and installer require machine capabilities reporting that exact SHA,
   protocol 1, `actomasto-v1` identity, all three harness schemas, and all
@@ -125,6 +125,34 @@ verification records below are not evidence for this new cutover.
   stops indexing until an explicit reinstall.
 - Build toolchain: Bun `1.4.4` (OMP's pin from 18.13.0; now the system Bun),
   LLD, Linux x86-64.
+
+The November 30 stable 19.4.0 refresh follows the user's own `omp update` to
+the stock v19.4.0 release binary (sha256 matches the release asset digest).
+Bridge dependencies match 19.4.0. OMP 19.2.0 rejects `--no-tools` combined with
+`-e`/`--extension`, so the probe invocations and the documented fixture command
+drop `--no-tools`; OMP 19.1.0 moves MCP servers into the omp worker daemon, so
+the Funes MCP process is now a child of `omp __omp_worker_daemon` rather than
+of the session, while `funes index` runs stay children of the session. Funes
+merges 15 upstream commits (native Windows port, idle model release, registry
+fixes) while keeping GitHub Releases distribution and index-time redaction,
+and refreshes 44 lock entries; on one 1,290-source snapshot both Funes builds
+report the same outcomes (31 `unknown_content_schema`). Bridge configuration
+tests (3), 8 root-resolution cases, backfill/warm/reopen (12 sessions:
+backfill 10.6 s, warm update 10.3 s, reopen 1.8 s), existing-index startup,
+searchable reopen/running, native MCP live reader, completed/aborted
+durable-turn lifecycle, faults, retries and all 9 installer safeguards passed
+against the stock binary with `DO_NOT_TRACK=1`. Funes passed all 446 tests;
+Actomasto passed 434 tests (four lock updates).
+
+The local bridge wiring, Funes executable, collector and briefing unit paths
+and source-refresh wrapper were switched to the updated builds. The Actomasto
+units and the source-refresh timer stay stopped and disabled, as the user
+chose; one manual source refresh succeeded (1,322 sources). The bridge had
+refused 19.4.0 on the version pin; the new Funes read the existing 18,944
+chunks across 1,203 sessions, answered a live recall, and a fresh 19.4.0 OMP
+session started the new Funes MCP server and resumed indexing. No Hugging Face
+release artifacts were deployed and no memory was published. Evidence:
+`verification/stable1940.json`. Assisted by Claude.
 
 The November 20 stable 19.0.1 refresh follows the user's own `omp update` to
 the stock v19.0.1 release binary (sha256 matches the release asset digest).
@@ -1362,7 +1390,7 @@ export OPENAI_API_KEY=synthetic-not-a-key
 
 PROBE_SESSIONS=128 PROBE_MESSAGES=32 \
   "$OMP_BIN" --model openai/gpt-4o-mini --no-session \
-  --no-extensions --no-skills --no-rules --no-title --no-lsp --no-tools \
+  --no-extensions --no-skills --no-rules --no-title --no-lsp \
   --extension "$PWD/probes/fixtures.ts" -p synthetic
 bun probes/benchmark.ts
 bun test

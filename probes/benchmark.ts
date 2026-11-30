@@ -34,7 +34,7 @@ let state: Status | undefined;
 async function append(file:string,text:string): Promise<{file:string;persistedAt:number}> {
   const textFile=join(root,`append-${crypto.randomUUID()}.txt`);
   await Bun.write(textFile,text);
-  const child = Bun.spawn([process.env.OMP_BIN!,'--model','openai/gpt-4o-mini','--no-extensions','--no-skills','--no-rules','--no-title','--no-lsp','--no-tools','-e',resolve(import.meta.dir,'fixtures.ts'),'-p','synthetic'],{
+  const child = Bun.spawn([process.env.OMP_BIN!,'--model','openai/gpt-4o-mini','--no-extensions','--no-skills','--no-rules','--no-title','--no-lsp','-e',resolve(import.meta.dir,'fixtures.ts'),'-p','synthetic'],{
     cwd:root,env:{...process.env,OPENAI_API_KEY:'synthetic-not-a-key',PI_CODING_AGENT_DIR:join(root,'fixture-agent'),PROBE_ACTION:'append',PROBE_FILE:file,PROBE_TEXT_FILE:textFile},stdout:'pipe',stderr:'pipe',
   });
   const [out,err,exit] = await Promise.all([new Response(child.stdout).text(),new Response(child.stderr).text(),child.exited]);

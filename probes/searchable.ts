@@ -18,7 +18,7 @@ let scheduler: Scheduler | undefined;
 const started=performance.now();
 try {
   await Bun.write(textFile,`Fresh persisted decision: preserve ${marker} in the local audit archive.`);
-  const append=Bun.spawn([omp,'--model','openai/gpt-4o-mini','--no-session','--no-extensions','--no-skills','--no-rules','--no-title','--no-lsp','--no-tools','--extension',resolve(import.meta.dir,'fixtures.ts'),'-p','synthetic'],{
+  const append=Bun.spawn([omp,'--model','openai/gpt-4o-mini','--no-session','--no-extensions','--no-skills','--no-rules','--no-title','--no-lsp','--extension',resolve(import.meta.dir,'fixtures.ts'),'-p','synthetic'],{
     cwd:root,env:{...process.env,OPENAI_API_KEY:'synthetic-not-a-key',PI_CODING_AGENT_DIR:join(root,'fixture-agent'),PROBE_ACTION:'append',PROBE_FILE:parent.file,PROBE_TEXT_FILE:textFile},stdout:'pipe',stderr:'pipe',
   });
   const [appendCode,appendError]=await Promise.all([append.exited,new Response(append.stderr).text(),new Response(append.stdout).text()]);

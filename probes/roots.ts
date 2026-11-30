@@ -20,7 +20,7 @@ const results=[];
 for(const entry of cases) {
   if(entry.create)await mkdir(entry.create,{recursive:true});
   const env={HOME:home,PATH:'/usr/bin:/bin',OPENAI_API_KEY:'synthetic-not-a-key',PROBE_ROOT:root,PROBE_ACTION:'paths',...entry.env};
-  const native=Bun.spawn([process.env.OMP_BIN!,'--model','openai/gpt-4o-mini','--no-extensions','--no-skills','--no-rules','--no-title','--no-lsp','--no-tools','-e',resolve(import.meta.dir,'fixtures.ts'),'-p','synthetic'],{cwd:root,env,stdout:'pipe',stderr:'pipe'});
+  const native=Bun.spawn([process.env.OMP_BIN!,'--model','openai/gpt-4o-mini','--no-extensions','--no-skills','--no-rules','--no-title','--no-lsp','-e',resolve(import.meta.dir,'fixtures.ts'),'-p','synthetic'],{cwd:root,env,stdout:'pipe',stderr:'pipe'});
   const [text,error,exit]=await Promise.all([new Response(native.stdout).text(),new Response(native.stderr).text(),native.exited]);
   assert.equal(exit,0,error);
   const actual=JSON.parse(text.trim());

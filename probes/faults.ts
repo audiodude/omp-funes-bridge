@@ -19,7 +19,7 @@ async function index(extra:Record<string,string>={}): Promise<{code:number;stdou
 async function append(text:string): Promise<void> {
   const textFile=join(root,`append-${crypto.randomUUID()}.txt`);
   await Bun.write(textFile,text);
-  const child=Bun.spawn([omp,'--model','openai/gpt-4o-mini','--no-extensions','--no-skills','--no-rules','--no-title','--no-lsp','--no-tools','-e',resolve(import.meta.dir,'fixtures.ts'),'-p','synthetic'],{cwd:root,env:{...process.env,OPENAI_API_KEY:'synthetic-not-a-key',PI_CODING_AGENT_DIR:join(root,'fixture-agent'),PROBE_ACTION:'append',PROBE_FILE:parent.file,PROBE_TEXT_FILE:textFile},stdout:'pipe',stderr:'pipe'});
+  const child=Bun.spawn([omp,'--model','openai/gpt-4o-mini','--no-extensions','--no-skills','--no-rules','--no-title','--no-lsp','-e',resolve(import.meta.dir,'fixtures.ts'),'-p','synthetic'],{cwd:root,env:{...process.env,OPENAI_API_KEY:'synthetic-not-a-key',PI_CODING_AGENT_DIR:join(root,'fixture-agent'),PROBE_ACTION:'append',PROBE_FILE:parent.file,PROBE_TEXT_FILE:textFile},stdout:'pipe',stderr:'pipe'});
   const [code,out,err]=await Promise.all([child.exited,new Response(child.stdout).text(),new Response(child.stderr).text()]);
   await unlink(textFile);
   assert.equal(code,0,err||out);
