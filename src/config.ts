@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 export const OWNER = 'omp-funes-bridge';
 export const OMP_VERSION = '19.4.0';
 export const FUNES_REPOSITORY = 'https://github.com/audiodude/funes.git';
-export const FUNES_REVISION = '07fa0e5e8d8f6be947292231efeb64e5e5f41b1e';
+export const FUNES_REVISION = '87289b308377384d236d13482a087b30b94bae58';
 export const CONFIG_NAME = 'funes-bridge.json';
 export const SERVER_NAME = 'funes_bridge';
 export interface Config {
@@ -29,6 +29,8 @@ export interface Receipt {
   scanner: Scanner;
   indexed_at: string;
   dependencies: {path: string; signature: string | null}[];
+  /** Funes found this incomplete coverage unchangeable by a rerun of the same source. */
+  settled: boolean;
 }
 export type Receipts = Record<string, Receipt>;
 export type Phase = 'checking' | 'never-indexed' | 'catching-up' | 'current' | 'stale' | 'failed';
@@ -73,16 +75,26 @@ export async function readReceipts(home: string): Promise<Receipts> {
   const result: Receipts = {};
   for (const [path, entry] of Object.entries(units)) {
     const v = object(entry);
-    if (!isAbsolute(path) || typeof v.signature !== 'string' || typeof v.complete !== 'boolean' || !Array.isArray(v.issues) || !v.issues.every(s => typeof s === 'string') || typeof v.session_id !== 'string' || typeof v.messages !== 'number' || typeof v.chunks !== 'number' || typeof v.indexed_at !== 'string' || typeof v.scanner !== 'string' || !['scanned','unavailable','failed','mixed'].includes(v.scanner)) throw new Error('Invalid Funes coverage receipt');
+    if (!isAbsolute(path) || typeof v.signature !== 'string' || typeof v.complete !== 'boolean' || !Array.isArray(v.issues) || !v.issues.every(s => typeof s === 'string') || typeof v.session_id !== 'string' || typeof v.messages !== 'number' || typeof v.chunks !== 'number' || typeof v.indexed_at !== 'string' || typeof v.scanner !== 'string' || !['scanned','unavailable','failed','mixed'].includes(v.scanner) || (v.settled_by !== undefined && typeof v.settled_by !== 'string')) throw new Error('Invalid Funes coverage receipt');
     if (v.policy !== 'omp-text-graph-v2' || !Array.isArray(v.dependencies)) continue;
     const dependencies = v.dependencies.map(value => {
       const dependency = object(value);
       if (dependency.signature !== null && typeof dependency.signature !== 'string') throw new Error('Invalid provenance dependency');
       return {path:absolute(dependency.path),signature:dependency.signature};
     });
-    result[path] = {signature:v.signature,complete:v.complete,issues:v.issues,session_id:v.session_id,messages:v.messages,chunks:v.chunks,scanner:v.scanner as Scanner,indexed_at:v.indexed_at,dependencies};
+    result[path] = {signature:v.signature,complete:v.complete,issues:v.issues,session_id:v.session_id,messages:v.messages,chunks:v.chunks,scanner:v.scanner as Scanner,indexed_at:v.indexed_at,dependencies,settled:!v.complete && typeof v.settled_by === 'string'};
   }
   return result;
+}
+/**
+ * Whether a receipt still covers `signature`: complete with every dependency present and unchanged,
+ * or incomplete but settled by Funes (a truncated record, a non-transcript file, a missing owner),
+ * which only a change to the source or a recorded dependency, missing ones included, can reopen.
+ */
+export function receiptHolds(receipt: Receipt | undefined, signature: string, dependency: (path: string) => string | null | undefined): boolean {
+  if (!receipt || receipt.signature !== signature) return false;
+  if (receipt.complete) return receipt.dependencies.every(d => d.signature !== null && dependency(d.path) === d.signature);
+  return receipt.settled && receipt.dependencies.every(d => (dependency(d.path) ?? null) === d.signature);
 }
 export function inside(path: string, root: string): boolean {
   const rel = relative(root, path);

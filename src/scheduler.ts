@@ -2,7 +2,7 @@ import { cpus, freemem, loadavg } from 'node:os';
 import { lstat, opendir, realpath, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { spawn, type ChildProcess } from 'node:child_process';
-import { hashFile, inside, isMissing, readReceipts, signature, type Config, type Receipt, type Receipts, type Status } from './config.ts';
+import { hashFile, inside, isMissing, readReceipts, receiptHolds, signature, type Config, type Receipt, type Receipts, type Status } from './config.ts';
 
 type Source = { path: string; signature: string; mtime: number };
 type Attempt = { signature: string; count: number; after: number; failed: boolean; code?: number };
@@ -74,10 +74,13 @@ export class Scheduler {
     const latest = relevant.map(r => r.indexed_at).sort().at(-1);
     const scanner = relevant.length === 0 ? 'unknown' : relevant.every(r => r.scanner === 'scanned') ? 'scanned' : relevant.every(r => r.scanner === 'unavailable') ? 'unavailable' : relevant.every(r => r.scanner === 'failed') ? 'failed' : 'mixed';
     const incomplete = pending.some(s => this.receipts[s.path]?.issues.some(issue => issue !== 'chunk-budget' && issue !== 'source-changed'));
+    // Settled sources owe nothing a rerun could add, but their coverage is still incomplete.
+    const settled = this.sources.filter(s => this.receipts[s.path]?.complete === false && this.current(s)).length;
     this.status = {
       phase: failed || this.discoveryErrors.length ? 'failed' : pending.length === 0 ? 'current' : incomplete || this.busyUntil > Date.now() ? 'stale' : relevant.length === 0 ? 'never-indexed' : 'catching-up',
       operation:'idle', roots:this.config.roots, pending:pending.length,
       scanner, lastSuccess:latest,
+      ...(settled ? {detail:`Source coverage incomplete for ${settled} unchanged source${settled === 1 ? '' : 's'} (truncated or not a transcript); missing results do not prove absence.`} : {}),
       ...(failed ? {source:failed.path,exitCode:this.attempts.get(failed.path)?.code,detail:'Index failed; bounded retries pending or exhausted. Use /funes-retry.'} : {}),
       ...(incomplete ? {detail:'Source coverage incomplete; missing results do not prove absence.'} : {}),
       ...(this.discoveryErrors.length ? {detail:`Source discovery failed (${this.discoveryErrors.length} paths); coverage incomplete.`} : {}),
@@ -87,9 +90,7 @@ export class Scheduler {
   }
 
   private current(source: Source): boolean {
-    const receipt = this.receipts[source.path];
-    return receipt?.complete === true && receipt.signature === source.signature
-      && receipt.dependencies.every(d => d.signature !== null && this.dependencySignatures.get(d.path) === d.signature);
+    return receiptHolds(this.receipts[source.path], source.signature, path => this.dependencySignatures.get(path));
   }
 
   private async discover(): Promise<void> {

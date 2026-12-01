@@ -55,7 +55,7 @@ try {
     const scheduler = new Scheduler(config,status => {
       const text = JSON.stringify(status);
       if (text !== prior) { console.log(text); prior=text; }
-      if (values.once && status.operation === 'idle' && (status.phase === 'current' || status.phase === 'failed' || (status.phase === 'stale' && status.detail?.startsWith('Source coverage')))) finish(status.phase === 'current' ? 0 : 1);
+      if (values.once && status.operation === 'idle' && (status.phase === 'current' || status.phase === 'failed' || (status.phase === 'stale' && status.detail?.startsWith('Source coverage')))) finish(status.phase === 'current' && !status.detail?.startsWith('Source coverage') ? 0 : 1);
     });
     const keepalive = setInterval(() => {},60000);
     process.once('SIGINT',() => finish(130));

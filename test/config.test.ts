@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { mkdtemp, mkdir, rm, stat, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { canonical, inside } from '../src/config.ts';
+import { canonical, inside, receiptHolds, type Receipt } from '../src/config.ts';
 
 test('missing direct root descendants retain their first basename character',async () => {
   const path = `/omp-funes-missing-${crypto.randomUUID()}/sessions`;
@@ -32,4 +32,19 @@ test('atomic metadata stays private even with an unrestricted caller umask',asyn
     expect(await child.exited).toBe(0);
     expect((await stat(path)).mode & 0o777).toBe(0o600);
   } finally { await rm(root,{recursive:true,force:true}); }
+});
+
+test('settled incomplete receipts hold until the source or a recorded dependency changes',() => {
+  const owner = '/sessions/owner.jsonl';
+  const receipt: Receipt = {signature:'1:2:3:4',complete:false,issues:['incomplete final JSONL record'],session_id:'s',messages:1,chunks:1,scanner:'scanned',indexed_at:'',dependencies:[{path:owner,signature:null}],settled:true};
+  const missing = (): undefined => undefined;
+  expect(receiptHolds(receipt,'1:2:3:4',missing)).toBe(true);
+  expect(receiptHolds(receipt,'1:2:3:5',missing)).toBe(false);
+  expect(receiptHolds(receipt,'1:2:3:4',() => '9:9:9:9')).toBe(false);
+  expect(receiptHolds({...receipt,settled:false},'1:2:3:4',missing)).toBe(false);
+  // Complete coverage still needs every dependency present.
+  expect(receiptHolds({...receipt,complete:true,issues:[]},'1:2:3:4',missing)).toBe(false);
+  const complete = {...receipt,complete:true,issues:[],dependencies:[{path:owner,signature:'5:6:7:8'}]};
+  expect(receiptHolds(complete,'1:2:3:4',() => '5:6:7:8')).toBe(true);
+  expect(receiptHolds(complete,'1:2:3:4',() => '5:6:7:9')).toBe(false);
 });
