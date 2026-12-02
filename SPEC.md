@@ -111,20 +111,50 @@ verification records below are not evidence for this new cutover.
 
 ### Pinned build
 
-- OMP `19.4.0`, upstream commit `b28a3d938d` (stable release tag `v19.4.0`),
+- OMP `19.4.1`, upstream commit `4d358eb90b` (stable release tag `v19.4.1`),
   installed as the stock upstream release binary; the custom OMP fork is no
   longer installed.
 - Funes is pinned by the full committed SHA in `src/config.ts` (`FUNES_REVISION`).
   The maintained source is `https://github.com/audiodude/funes.git`; revision
-  `07fa0e5e8d8f6be947292231efeb64e5e5f41b1e` is the required build revision.
+  `2595b78e366ff282acba0ae20718017d4452c3fc` is the required build revision.
   Build it using the commands below or `bun run build:funes`.
   Build and installer require machine capabilities reporting that exact SHA,
   protocol 1, `actomasto-v1` identity, all three harness schemas, and all
   local-only/metadata-only/revision/snapshot guarantees. Stock or stale builds fail.
   The installer records the executable SHA-256; replacement of that executable
   stops indexing until an explicit reinstall.
-- Build toolchain: Bun `1.4.4` (OMP's pin from 18.13.0; now the system Bun),
-  LLD, Linux x86-64.
+- Build toolchain: Bun `1.4.5` (the system Bun), LLD, Linux x86-64.
+
+The December 2 stable 19.4.1 refresh follows the user's own `omp update` to
+the stock v19.4.1 release binary (sha256 matches the release asset digest).
+Bridge dependencies match 19.4.1; the 19.4.0→19.4.1 extension, session and
+`pi-utils` dirs changes do not touch the bridge's imports. Settled Funes
+receipts (incomplete coverage no rerun can complete: truncated final record,
+no session header, missing owner) count as current, so the scheduler stops
+retrying them every 30 s until the source or a recorded dependency changes;
+status still reports their incomplete coverage and `run --once` still exits
+nonzero while any remains. Funes builds on that settled-receipt change,
+merges 17 upstream commits, refreshes 10 lock entries, and accepts two fields
+current OMP transcripts carry (`requestId` on assistant messages,
+`parentToolCallId` on a child `session_init`) that it rejected as
+`unknown_content_schema`; on one 1,350-source snapshot that count drops from
+79 to 31 and complete sources rise from 1,150 to 1,194. Bridge tests (4),
+8 root-resolution cases, backfill/warm/reopen (12 sessions: backfill 3.1 s,
+warm update 9.9 s, reopen 0.3 s), existing-index startup, searchable
+reopen/running, native MCP live reader, completed/aborted durable-turn
+lifecycle, faults, retries and all 9 installer safeguards passed against the
+stock binary with `DO_NOT_TRACK=1`. Funes passed all 452 tests; Actomasto
+passed 434 tests (no lock changes).
+
+The local bridge wiring, Funes executable, collector and briefing unit paths
+and source-refresh wrapper were switched to the updated builds. The Actomasto
+units and the source-refresh timer stay stopped and disabled, as the user
+chose; one manual source refresh succeeded (1,383 sources). The new Funes read
+the existing 19,684 chunks across 1,249 sessions and answered a live recall; a
+fresh 19.4.1 OMP session started the new Funes MCP server in the worker
+daemon, and a live bridge run caught up to `current` (19,706 chunks, 1,252
+sessions). No Hugging Face release artifacts were deployed and no memory was
+published. Evidence: `verification/stable1941.json`. Assisted by Claude.
 
 The November 30 stable 19.4.0 refresh follows the user's own `omp update` to
 the stock v19.4.0 release binary (sha256 matches the release asset digest).

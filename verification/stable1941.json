@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-02",
+  "assistance": "Claude",
+  "omp": {
+    "version": "19.4.1",
+    "build": "stock upstream v19.4.1 release binary installed by the user with omp update",
+    "upstream_tag_commit": "4d358eb90b",
+    "checks": {
+      "binary": {
+        "version": "omp/19.4.1",
+        "sha256": "475506912c5973958ceafb8ccfb1a52ef0208a46eb37daf74b726d7faad0a9cc",
+        "probe_path": "/home/tmoney/.bun/bin/omp (matches the GitHub release asset digest)"
+      },
+      "smoke_test": "ok"
+    },
+    "consumer_relevant_changes": "Current OMP transcripts carry requestId on assistant messages and parentToolCallId on a child session_init (handled in Funes). 19.4.0->19.4.1 extension types add declinable form dialogs; bridge imports (getAgentDir, getSessionsDir, getActiveProfile, VERSION, extension events, registerCommand) unaffected.",
+    "source": "installed by the user via omp update before this refresh; not modified",
+    "fork_status": "custom fork not built, installed or modified"
+  },
+  "omp_update_used": true,
+  "funes": {
+    "branch": "update-stable1941",
+    "revision": "2595b78e366ff282acba0ae20718017d4452c3fc",
+    "docs_commit": "06fcb9c",
+    "upstream_main": "274ebcd (17 commits merged as e4c5452)",
+    "base": "fix-settled-omp-coverage (87289b3, settled incomplete OMP receipts; previously installed but unpushed)",
+    "fork_fixes": [
+      "README install conflict keeps the fork's GitHub Releases table",
+      "accept OMP assistant requestId (string, never exposed) (54a69e7)",
+      "accept OMP child session_init parentToolCallId (string, never exposed) (2595b78)",
+      "rustfmt of the settled-coverage change (04fa761)"
+    ],
+    "cargo_update_packages": 10,
+    "omp_reader": {
+      "snapshot_sources": 1350,
+      "before_87289b30": {
+        "complete": 1150,
+        "incomplete_turn": 87,
+        "unknown_content_schema": 79,
+        "missing_session_header": 28,
+        "incomplete_write": 6
+      },
+      "after_2595b78e": {
+        "complete": 1194,
+        "incomplete_turn": 91,
+        "unknown_content_schema": 31,
+        "missing_session_header": 28,
+        "incomplete_write": 6
+      }
+    },
+    "tests": {
+      "passed": 452,
+      "suites": 46,
+      "install_script": "scripts/test-install.sh passes under /bin/sh"
+    },
+    "fmt": "pass",
+    "clippy": "pass (default and onnx)",
+    "installed_executable": "/home/tmoney/.local/lib/funes-source/2595b78e366ff282acba0ae20718017d4452c3fc/funes",
+    "sha256": "06b8075d0bef5510a1f00b1e8a78799c9a702c21b53fbcaef6dbfdf430dadebf",
+    "capabilities_revision_verified": true,
+    "probe_builds": "all probes ran against 2595b78e366ff282acba0ae20718017d4452c3fc"
+  },
+  "bridge": {
+    "pi_utils": "19.4.1",
+    "coding_agent_peer": "19.4.1",
+    "includes": "fe2f377 treat Funes-settled incomplete receipts as current",
+    "tests_passed": 4,
+    "native_root_resolution_cases": 8,
+    "installer_safeguards": {
+      "staleBuildRejectedBeforeWrites": true,
+      "repeatableInstall": true,
+      "repeatableRemoval": true,
+      "unrelatedMcpAndBackendPreserved": true,
+      "transcriptsAndDerivedMemoryPreserved": true,
+      "symlinkAgentWorks": true,
+      "externalSourceSymlinkNotEnrolled": true,
+      "customRootsRequireEnrollment": true,
+      "conflictingOwnershipRejected": true
+    },
+    "benchmark": {
+      "fixtureSessions": 12,
+      "sessions": 12,
+      "sources": 12,
+      "completedMessages": 48,
+      "chunks": 48,
+      "backfillMs": 3136.285485,
+      "duringBackfillMs": 162.89105199999995,
+      "pendingAtArrivalCoverage": 12,
+      "warmUpdateMs": 9908.33663,
+      "reopenMs": 299.59477399999923,
+      "maxIndexerRssKiB": 260832,
+      "maxFunesRssKiB": 1025952,
+      "maxBridgeRssBytes": 84824064,
+      "eventLoopP95Ms": 0.144255,
+      "eventLoopP99Ms": 0.660479,
+      "events": 30,
+      "note": "PROBE_SESSIONS=9 PROBE_MESSAGES=4 with stock OMP at 1-min load 3.9"
+    },
+    "startup": "EXISTING_INDEX_STARTUP_PASS",
+    "searchable": {
+      "reopen": "searchableMs 890.5, pendingArchiveSources 0",
+      "running": "searchableMs 7555.5, pendingArchiveSources 0"
+    },
+    "native_mcp_live_reader": "PATCHED_NATIVE_MCP_LIVE_READER_PASS",
+    "lifecycle": {
+      "complete": "LIFECYCLE_COMPLETE_PASS",
+      "abort": "LIFECYCLE_ABORT_PASS"
+    },
+    "faults": "partial tail, idempotence, concurrent writer exit 75, live reader during writer, interrupted and final-arrival recovery all passed (separate fixture root; final chunks 276)",
+    "retries": "6 automatic attempts, persistent failure surfaced, manual retry works",
+    "isolation": "All probe roots, agent dirs, memory homes, HOME and HF_HOME under fresh /tmp directories via env -i with DO_NOT_TRACK=1 (HF_HOME seeded with only the three Funes models), removed afterwards",
+    "probe_changes": []
+  },
+  "actomasto": {
+    "branch": "update-stable1941",
+    "tests_passed": 434,
+    "funes_revision": "2595b78e366ff282acba0ae20718017d4452c3fc",
+    "lock_changed": false
+  },
+  "activation": {
+    "bridge_reinstalled": true,
+    "funes_bin": "/home/tmoney/.local/lib/funes-source/2595b78e366ff282acba0ae20718017d4452c3fc/funes",
+    "other_mcp_entries_unchanged": true,
+    "actomasto_units": "update-stable1941 worktree; actomasto.service, funes-source-refresh.timer and both briefing timers left stopped and disabled (paused by the user)",
+    "source_refresh": {
+      "result": "success (one manual run of ~/.local/lib/funes-source/refresh-actomasto)",
+      "sources": 1383
+    },
+    "memory": {
+      "before_live_run": {
+        "chunks": 19684,
+        "sessions": 1249
+      },
+      "after_live_run": {
+        "chunks": 19706,
+        "sessions": 1252
+      }
+    },
+    "live_recall": true,
+    "fresh_session_spawned_new_funes_mcp": true,
+    "live_bridge_run": "bun src/cli.ts run for 240 s reached phase current with 0 pending",
+    "briefings_sent": false,
+    "backups": "~/.local/state/omp-funes-updates/stable1941/"
+  },
+  "hugging_face_publishing": false,
+  "memory_uploads_or_remote_binding": false
+}
