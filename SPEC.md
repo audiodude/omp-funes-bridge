@@ -111,12 +111,12 @@ verification records below are not evidence for this new cutover.
 
 ### Pinned build
 
-- OMP `19.4.1`, upstream commit `4d358eb90b` (stable release tag `v19.4.1`),
+- OMP `19.4.4`, upstream commit `a9fcb2a51b` (stable release tag `v19.4.4`),
   installed as the stock upstream release binary; the custom OMP fork is no
   longer installed.
 - Funes is pinned by the full committed SHA in `src/config.ts` (`FUNES_REVISION`).
   The maintained source is `https://github.com/audiodude/funes.git`; revision
-  `2595b78e366ff282acba0ae20718017d4452c3fc` is the required build revision.
+  `b5f249797c0c6021db523747970f3600e45cd375` is the required build revision.
   Build it using the commands below or `bun run build:funes`.
   Build and installer require machine capabilities reporting that exact SHA,
   protocol 1, `actomasto-v1` identity, all three harness schemas, and all
@@ -124,6 +124,33 @@ verification records below are not evidence for this new cutover.
   The installer records the executable SHA-256; replacement of that executable
   stops indexing until an explicit reinstall.
 - Build toolchain: Bun `1.4.5` (the system Bun), LLD, Linux x86-64.
+
+The December 4 stable 19.4.4 refresh follows the user's own `omp update` to
+the stock v19.4.4 release binary (sha256 matches the release asset digest).
+Bridge dependencies match 19.4.4; the 19.4.1→19.4.4 extension and `pi-utils`
+dirs changes are additive and do not touch the bridge's imports. OMP 19.4.4
+persists four fields Funes rejected as `unknown_content_schema` (`richText` on
+user messages, `errorModelScoped` on failed assistant replies,
+`sampling_change` entries, `memory` on a child `session_init`); Funes now
+accepts each on its own carrier and exposes none, merges 11 upstream commits
+and refreshes 14 lock entries. On one 1,370-source snapshot the only 19.4.4
+transcript moves from `unknown_content_schema` to complete (33 to 32). Bridge
+tests (4), 8 root-resolution cases,
+backfill/warm/reopen (12 sessions: backfill 3.8 s, warm update 9.8 s, reopen
+0.3 s), existing-index startup, searchable reopen/running, native MCP live
+reader, completed/aborted durable-turn lifecycle, faults, retries and all 9
+installer safeguards passed against the stock binary with `DO_NOT_TRACK=1`.
+Funes passed all 454 tests; Actomasto passed 434 tests (`idna` 3.20 → 3.21).
+
+The local bridge wiring, Funes executable, collector and briefing unit paths
+and source-refresh wrapper were switched to the updated builds. The Actomasto
+units and the source-refresh timer stay stopped and disabled, as the user
+chose; one manual source refresh succeeded (1,405 sources). The new Funes read
+the existing 20,159 chunks across 1,267 sessions and answered a live recall; a
+fresh 19.4.4 OMP session started the new Funes MCP server in the worker
+daemon, and a live bridge run caught up to `current` (20,161 chunks). No
+Hugging Face release artifacts were deployed and no memory was published.
+Evidence: `verification/stable1944.json`. Assisted by Claude.
 
 The December 2 stable 19.4.1 refresh follows the user's own `omp update` to
 the stock v19.4.1 release binary (sha256 matches the release asset digest).
