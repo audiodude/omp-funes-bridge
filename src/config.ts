@@ -3,9 +3,9 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'nod
 import { tmpdir } from 'node:os';
 
 export const OWNER = 'omp-funes-bridge';
-export const OMP_VERSION = '19.4.4';
+export const OMP_VERSION = '19.4.8';
 export const FUNES_REPOSITORY = 'https://github.com/audiodude/funes.git';
-export const FUNES_REVISION = 'b5f249797c0c6021db523747970f3600e45cd375';
+export const FUNES_REVISION = '63f415dfbe7beef3c9c98decddb7d563cc0ca7f4';
 export const CONFIG_NAME = 'funes-bridge.json';
 export const SERVER_NAME = 'funes_bridge';
 export interface Config {

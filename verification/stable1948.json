@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-07",
+  "assistance": "Claude",
+  "omp": {
+    "version": "19.4.8",
+    "build": "stock upstream v19.4.8 release binary installed by the user with omp update",
+    "upstream_tag_commit": "72d16a4da3",
+    "checks": {
+      "binary": {
+        "version": "omp/19.4.8",
+        "sha256": "b1e7f6ef160ff8db2795ea34086a4f147909baa7dc57752845edd3a5276b8631",
+        "probe_path": "/home/tmoney/.bun/bin/omp (matches the GitHub release asset digest)"
+      },
+      "smoke_test": "ok"
+    },
+    "consumer_relevant_changes": "Persisted: session header forkTrigger, forkedAt, branchOf (header keys are not schema-checked; tolerated before), child session_init skills, hiddenSkills, taskEffortCeiling (handled in Funes). Extension types (getContextBreakdown) and pi-utils dirs (Windows extended-length prefix) changes are additive; bridge imports (getAgentDir, getSessionsDir, getActiveProfile, VERSION, extension events, registerCommand) unaffected.",
+    "source": "installed by the user via omp update before this refresh; not modified",
+    "fork_status": "custom fork not built, installed or modified"
+  },
+  "omp_update_used": true,
+  "funes": {
+    "branch": "update-stable1948",
+    "revision": "63f415dfbe7beef3c9c98decddb7d563cc0ca7f4",
+    "docs_commit": "f02816f",
+    "upstream_main": "3847781 (no new upstream commits since update-stable1944)",
+    "base": "update-stable1944 (96c8656)",
+    "fork_fixes": [
+      "accept OMP 19.4.8 child session_init skills, hiddenSkills and taskEffortCeiling; test pins tolerated header forkTrigger, forkedAt and branchOf (63f415d)"
+    ],
+    "cargo_update_packages": 11,
+    "omp_reader": {
+      "snapshot_sources": 1414,
+      "before_b5f24979": {
+        "complete": 1245,
+        "incomplete_turn": 90,
+        "unknown_content_schema": 32,
+        "missing_session_header": 40,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "after_63f415df": {
+        "complete": 1245,
+        "incomplete_turn": 90,
+        "unknown_content_schema": 32,
+        "missing_session_header": 40,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "note": "identical outcomes and unknown_content_schema source ids; no snapshot transcript carries the new session_init fields yet. A live copy of this refresh session and its 19.4.8 probe subagent reads complete for the child under both builds"
+    },
+    "tests": {
+      "passed": 454,
+      "suites": 46,
+      "install_script": "scripts/test-install.sh passes under /bin/sh (run outside the agent shell, whose in-process uname builtin shadows the script's fake uname)"
+    },
+    "fmt": "pass",
+    "clippy": "pass (default and onnx)",
+    "installed_executable": "/home/tmoney/.local/lib/funes-source/63f415dfbe7beef3c9c98decddb7d563cc0ca7f4/funes",
+    "sha256": "85c63a9ff157733b7d2a8719e03a5f8a3c995a952af576ee09a00cb98b9be02f",
+    "capabilities_revision_verified": true,
+    "probe_builds": "all probes ran against 63f415dfbe7beef3c9c98decddb7d563cc0ca7f4"
+  },
+  "bridge": {
+    "pi_utils": "19.4.8",
+    "coding_agent_peer": "19.4.8",
+    "includes": "update-stable1944 (2b22836) with OMP 19.4.8 and Funes 63f415df pins",
+    "tests_passed": 4,
+    "native_root_resolution_cases": 8,
+    "installer_safeguards": {
+      "staleBuildRejectedBeforeWrites": true,
+      "repeatableInstall": true,
+      "repeatableRemoval": true,
+      "unrelatedMcpAndBackendPreserved": true,
+      "transcriptsAndDerivedMemoryPreserved": true,
+      "symlinkAgentWorks": true,
+      "externalSourceSymlinkNotEnrolled": true,
+      "customRootsRequireEnrollment": true,
+      "conflictingOwnershipRejected": true
+    },
+    "benchmark": {
+      "fixtureSessions": 12,
+      "sessions": 12,
+      "sources": 12,
+      "completedMessages": 48,
+      "chunks": 48,
+      "backfillMs": 3565.589078,
+      "duringBackfillMs": 303.350272,
+      "pendingAtArrivalCoverage": 11,
+      "warmUpdateMs": 9834.524632,
+      "reopenMs": 330.0468550000005,
+      "maxIndexerRssKiB": 244556,
+      "maxFunesRssKiB": 244556,
+      "maxBridgeRssBytes": 84574208,
+      "eventLoopP95Ms": 0.199807,
+      "eventLoopP99Ms": 0.585215,
+      "events": 30,
+      "note": "PROBE_SESSIONS=9 PROBE_MESSAGES=4 with stock OMP 19.4.8 at 1-min load 8.02 (7.32 after); load gate never engaged"
+    },
+    "startup": "EXISTING_INDEX_STARTUP_PASS",
+    "searchable": {
+      "reopen": "searchableMs 1032.6, pendingArchiveSources 0",
+      "running": "searchableMs 7633.0, pendingArchiveSources 0"
+    },
+    "native_mcp_live_reader": "PATCHED_NATIVE_MCP_LIVE_READER_PASS",
+    "lifecycle": {
+      "complete": "LIFECYCLE_COMPLETE_PASS",
+      "abort": "LIFECYCLE_ABORT_PASS"
+    },
+    "faults": "partial tail, idempotence, concurrent writer exit 75, live reader during writer, interrupted and final-arrival recovery all passed (separate 5-session fixture root; final chunks 276)",
+    "retries": "6 automatic attempts, persistent failure surfaced, manual retry works",
+    "isolation": "All probe roots, agent dirs, memory homes, HOME and HF_HOME under fresh /tmp/bridge1948-* directories via env -i with DO_NOT_TRACK=1 (HF_HOME seeded with only the three Funes models); no OMP/funes process with HOME=/tmp/bridge1948-home remained before install; all removed afterwards",
+    "runbook_deviation": "the fixture step ran without --no-tools, which OMP has refused alongside --extension since 19.2.0; lifecycle runs emitted the known message_end extension_error (durable-barrier assertion for complete, 30 s handler timeout for abort) before passing",
+    "probe_changes": []
+  },
+  "actomasto": {
+    "branch": "update-stable1948",
+    "tests_passed": 434,
+    "funes_revision": "63f415dfbe7beef3c9c98decddb7d563cc0ca7f4",
+    "lock_changed": false
+  },
+  "activation": {
+    "bridge_reinstalled": true,
+    "funes_bin": "/home/tmoney/.local/lib/funes-source/63f415dfbe7beef3c9c98decddb7d563cc0ca7f4/funes",
+    "other_mcp_entries_unchanged": true,
+    "actomasto_units": "update-stable1948 worktree; actomasto.service, funes-source-refresh.timer and both briefing timers left stopped and disabled (paused by the user)",
+    "source_refresh": {
+      "result": "success (one manual run of ~/.local/lib/funes-source/refresh-actomasto)",
+      "sources": 1449
+    },
+    "memory": {
+      "before_live_run": {
+        "chunks": 20397,
+        "sessions": 1305
+      },
+      "after_live_run": {
+        "chunks": 20399,
+        "sessions": 1305
+      }
+    },
+    "live_recall": true,
+    "fresh_session_spawned_new_funes_mcp": true,
+    "fresh_session_note": "OMP spawns MCP servers in its __omp_worker_daemon (here the one started Dec 3), not as children of the session process",
+    "live_bridge_run": "bun src/cli.ts run for 240 s reached phase current with 0 pending",
+    "briefings_sent": false,
+    "backups": "~/.local/state/omp-funes-updates/stable1948/"
+  },
+  "hugging_face_publishing": false,
+  "memory_uploads_or_remote_binding": false
+}
