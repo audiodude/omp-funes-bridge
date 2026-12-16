@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-15",
+  "assistance": "Claude",
+  "omp": {
+    "version": "19.7.0",
+    "build": "stock upstream v19.7.0 release binary installed by the user with omp update",
+    "upstream_tag_commit": "3f8bb10314",
+    "checks": {
+      "binary": {
+        "version": "omp/19.7.0",
+        "sha256": "105989583211dddb13a9c56c0e671f380e33f15ab7f7e4a04250e7eaa441a216",
+        "probe_path": "/home/tmoney/.bun/bin/omp (matches the GitHub release asset digest sha256:10598958...)"
+      },
+      "smoke_test": "ok"
+    },
+    "consumer_relevant_changes": "271 commits since v19.6.0. Persisted: new model_preset entry (preset string|null, optional roles map, optional defaultThinkingLevel); assistant replies may carry responsesToolControls (messageIndex, declared, added) from OpenAI Responses; custom_message entries gain optional promptPrelude; new custom entries committed-head (replay head), live-transcript and live-call (voice); live-delegation details gain conversation/whileBusy. Extension API is additive (searchSelect UI, shellCommand, optional live voice); pi-utils dirs only changes how VERSION is read. Bridge imports (getAgentDir, getSessionsDir, getActiveProfile, VERSION, extension events, registerCommand, registerProvider) unaffected.",
+    "source": "installed by the user via omp update before this refresh; not modified",
+    "fork_status": "custom fork not built, installed or modified"
+  },
+  "omp_update_used": true,
+  "funes": {
+    "branch": "update-stable1970",
+    "revision": "b05427ffdfc9d46884604d6b697d54ee24ec3b58",
+    "docs_commit": "1171f25",
+    "upstream_main": "1dd6734 (3 CI-only commits merged: 4f8128f)",
+    "base": "update-stable1960 (04701e9)",
+    "fork_fixes": [
+      "accept OMP 19.7.0 model_preset entries (local source shape-checked, semantic reader tolerated) and assistant responsesToolControls (local source shape-checked), never exposed (b05427f)",
+      "semantic reader tolerates sampling_change (OMP 19.4.4) and local source tolerates service_tier_change; neither appears in the local archive yet"
+    ],
+    "cargo_update_packages": 18,
+    "omp_reader": {
+      "snapshot_sources": 1456,
+      "before_6d501a68": {
+        "complete": 1275,
+        "incomplete_turn": 91,
+        "missing_session_header": 51,
+        "unknown_content_schema": 32,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "after_b05427ff": {
+        "complete": 1275,
+        "incomplete_turn": 91,
+        "missing_session_header": 51,
+        "unknown_content_schema": 32,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "note": "identical per-source outcomes; a copy of a real OMP 19.7.0 transcript extended with a model_preset entry and an assistant responsesToolControls reply is unknown_content_schema (local source) and rejected (semantic reader) under 6d501a68, complete and indexed under b05427ff"
+    },
+    "tests": {
+      "passed": 489,
+      "suites": 47,
+      "install_script": "scripts/test-install.sh passes under /bin/sh"
+    },
+    "fmt": "pass",
+    "clippy": "pass, no warnings (default and onnx)",
+    "installed_executable": "/home/tmoney/.local/lib/funes-source/b05427ffdfc9d46884604d6b697d54ee24ec3b58/funes",
+    "sha256": "29c26d1aa0e0f302f50a381a4f5d326d666efdc5ebcb029d168dcaffc5088d30",
+    "capabilities_revision_verified": true,
+    "probe_builds": "all probes ran against b05427ffdfc9d46884604d6b697d54ee24ec3b58 (prebuilt binary, sha256 verified before the run; used read-only)",
+    "semantic_memory_copy": "a copy of ~/.omp-funes-bridge (20,897 chunks, 1,333 sessions) was appended by b05427ff with the 19.7.0 preset transcript (7 chunks) and recalled; 6d501a68 still recalled from the result",
+    "rss_note": "benchmark maxFunesRssKiB samples every funes process system-wide; its 1,026,852 KiB peak coincides with the concurrent memory-copy index/recall run outside the probes; the indexer peaked at 265,696 KiB"
+  },
+  "bridge": {
+    "pi_utils": "19.7.0",
+    "coding_agent_peer": "19.7.0",
+    "includes": "update-stable1960 (34f8301) with uncommitted OMP 19.7.0 and Funes b05427ff pins",
+    "tests_passed": 4,
+    "native_root_resolution_cases": 8,
+    "installer_safeguards": {
+      "staleBuildRejectedBeforeWrites": true,
+      "repeatableInstall": true,
+      "repeatableRemoval": true,
+      "unrelatedMcpAndBackendPreserved": true,
+      "transcriptsAndDerivedMemoryPreserved": true,
+      "symlinkAgentWorks": true,
+      "externalSourceSymlinkNotEnrolled": true,
+      "customRootsRequireEnrollment": true,
+      "conflictingOwnershipRejected": true
+    },
+    "benchmark": {
+      "fixtureSessions": 12,
+      "sessions": 12,
+      "sources": 12,
+      "completedMessages": 48,
+      "chunks": 48,
+      "backfillMs": 3560.934929,
+      "duringBackfillMs": 304.09611300000006,
+      "pendingAtArrivalCoverage": 11,
+      "warmUpdateMs": 9802.011185,
+      "reopenMs": 430.5788680000005,
+      "maxIndexerRssKiB": 265696,
+      "maxFunesRssKiB": 1026852,
+      "maxBridgeRssBytes": 85200896,
+      "eventLoopP95Ms": 0.209023,
+      "eventLoopP99Ms": 0.518143,
+      "events": 30,
+      "note": "PROBE_SESSIONS=9 PROBE_MESSAGES=4 with stock OMP 19.7.0 and Funes b05427ff at 1-min load 1.89 (2.42 after); load gate never engaged. maxFunesRssKiB (1026852) exceeds maxIndexerRssKiB (265696): the sampler counts every process named funes system-wide, so a non-indexer Funes process (not started by the benchmark) peaked near 1 GB during the run, as in 19.5.1; the indexer stayed under the 1 GiB acceptance"
+    },
+    "startup": "EXISTING_INDEX_STARTUP_PASS",
+    "searchable": {
+      "reopen": "searchableMs 956.0, pendingArchiveSources 0",
+      "running": "searchableMs 5584.4, pendingArchiveSources 0"
+    },
+    "native_mcp_live_reader": "PATCHED_NATIVE_MCP_LIVE_READER_PASS",
+    "lifecycle": {
+      "complete": "LIFECYCLE_COMPLETE_PASS",
+      "abort": "LIFECYCLE_ABORT_PASS"
+    },
+    "faults": "partial tail, idempotence, concurrent writer exit 75, live reader during writer, interrupted and final-arrival recovery all passed (separate 5-session fixture root; scanner mixed; recursion chunks 272/274/276; final chunks 276)",
+    "retries": "6 automatic attempts, persistent failure surfaced, manual retry works",
+    "isolation": "All probe roots, agent dirs, memory homes, HOME and HF_HOME under fresh /tmp/bridge1970-* directories via env -i with DO_NOT_TRACK=1 (HF_HOME seeded with only the three Funes models); no process with HOME=/tmp/bridge1970-home or a bridge1970 path remained before install or afterwards; all removed afterwards",
+    "runbook_deviation": "the fixture step ran without --no-tools, which OMP has refused alongside --extension since 19.2.0; native and lifecycle RPC stdin were held open by a python3 driver; lifecycle runs emitted the known message_end extension_error (durable-barrier assertion for complete, 30 s handler timeout for abort) before passing",
+    "probe_changes": []
+  },
+  "actomasto": {
+    "branch": "update-stable1970",
+    "commit": "f6329ea",
+    "tests_passed": 434,
+    "funes_revision": "b05427ffdfc9d46884604d6b697d54ee24ec3b58",
+    "lock_changed": true,
+    "lock_changes": {
+      "pyyaml": "6.0.5",
+      "urllib3": "2.8.1"
+    }
+  },
+  "activation": {
+    "bridge_reinstalled": true,
+    "funes_bin": "/home/tmoney/.local/lib/funes-source/b05427ffdfc9d46884604d6b697d54ee24ec3b58/funes",
+    "other_mcp_entries_unchanged": true,
+    "actomasto_units": "update-stable1970 worktree; actomasto.service, funes-source-refresh.timer and both briefing timers left stopped and disabled (paused by the user)",
+    "source_refresh": {
+      "result": "success (one manual run of ~/.local/lib/funes-source/refresh-actomasto), coverage current",
+      "sources": 1490
+    },
+    "live_recall": true,
+    "fresh_session_spawned_new_funes_mcp": true,
+    "fresh_session_note": "an omp --mode rpc --no-session start (no prompt) loaded the 19.7.0 bridge extension, made the __omp_worker_daemon spawn the b05427ff funes mcp (no funes mcp ran before) and its footer reached Funes current",
+    "live_bridge_run": "bun src/cli.ts run for 600 s reached phase current with 0 pending (57 unchanged sources remain incomplete: truncated or not a transcript); this 19.7.0 session indexed with a complete receipt",
+    "memory": {
+      "status": "funes status reports 20,913 chunks, 1,336 sessions"
+    },
+    "briefings_sent": false,
+    "backups": "~/.local/state/omp-funes-updates/stable1970/"
+  },
+  "hugging_face_publishing": false,
+  "memory_uploads_or_remote_binding": false
+}

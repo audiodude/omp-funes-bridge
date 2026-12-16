@@ -111,12 +111,12 @@ verification records below are not evidence for this new cutover.
 
 ### Pinned build
 
-- OMP `19.6.0`, upstream commit `f8e5b80af1` (stable release tag `v19.6.0`),
+- OMP `19.7.0`, upstream commit `3f8bb10314` (stable release tag `v19.7.0`),
   installed as the stock upstream release binary; the custom OMP fork is no
   longer installed.
 - Funes is pinned by the full committed SHA in `src/config.ts` (`FUNES_REVISION`).
   The maintained source is `https://github.com/audiodude/funes.git`; revision
-  `6d501a68cc5484095169ab2f2e93fcd047d3c270` is the required build revision.
+  `b05427ffdfc9d46884604d6b697d54ee24ec3b58` is the required build revision.
   Build it using the commands below or `bun run build:funes`.
   Build and installer require machine capabilities reporting that exact SHA,
   protocol 1, `actomasto-v1` identity, all three harness schemas, and all
@@ -124,6 +124,37 @@ verification records below are not evidence for this new cutover.
   The installer records the executable SHA-256; replacement of that executable
   stops indexing until an explicit reinstall.
 - Build toolchain: Bun `1.4.5` (the system Bun), LLD, Linux x86-64.
+
+The December 15 stable 19.7.0 refresh follows the user's own `omp update` to
+the stock v19.7.0 release binary (sha256 matches the release asset digest).
+Bridge dependencies match 19.7.0; the extension API changes are additive and
+`pi-utils` dirs only changes how `VERSION` is read. OMP 19.7.0 journals the
+session's model preset as a `model_preset` entry and records OpenAI Responses
+tool declarations as `responsesToolControls` on assistant replies; the
+previous Funes build rejected both (local source `unknown_content_schema`,
+semantic reader incomplete). Funes now accepts both, shape-checked and never
+exposed, also tolerates `sampling_change` in the semantic reader and
+`service_tier_change` in the local source, merges three CI-only upstream
+commits and refreshes its lock (18 entries). On one 1,456-source snapshot
+both Funes builds report identical outcomes; on a copy of the live memory the
+new build indexed and recalled a 19.7.0 transcript with both shapes, and the
+previous build still read the result. Bridge tests (4), 8 root-resolution
+cases, backfill/warm/reopen (12 sessions: backfill 3.6 s, warm update 9.8 s,
+reopen 0.4 s), existing-index startup, searchable reopen/running, native MCP
+live reader, completed/aborted durable-turn lifecycle, faults, retries and all
+9 installer safeguards passed against the stock binary with `DO_NOT_TRACK=1`.
+Funes passed all 489 tests; Actomasto passed 434 tests (PyYAML 6.0.5,
+urllib3 2.8.1).
+
+The local bridge wiring, Funes executable, collector and briefing unit paths
+and source-refresh wrapper were switched to the updated builds. The Actomasto
+units and the source-refresh timer stay stopped and disabled, as the user
+chose; one manual source refresh succeeded (1,490 sources). The new Funes
+answered a live recall; a live bridge run caught up to `current` and indexed
+this 19.7.0 session with a complete receipt, and a fresh 19.7.0 OMP session
+made the worker daemon start the new Funes MCP server. No Hugging Face
+release artifacts were deployed and no memory was published. Evidence:
+`verification/stable1970.json`. Assisted by Claude.
 
 The December 13 stable 19.6.0 refresh follows the user's own `omp update` to
 the stock v19.6.0 release binary (sha256 matches the release asset digest).
