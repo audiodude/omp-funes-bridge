@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-17",
+  "assistance": "Claude",
+  "omp": {
+    "version": "19.8.1",
+    "build": "stock upstream v19.8.1 release binary installed by the user with omp update",
+    "upstream_tag_commit": "9c981a2d0d",
+    "checks": {
+      "binary": {
+        "version": "omp/19.8.1",
+        "sha256": "b6e99a87cb1f772f01a340c24b2e67d778a10928d3ba28191b42ed1a1130ab00",
+        "probe_path": "/home/tmoney/.bun/bin/omp (matches the GitHub release asset digest sha256:b6e99a87...)"
+      },
+      "smoke_test": "ok"
+    },
+    "consumer_relevant_changes": "137 commits since v19.7.1 (v19.8.0 and v19.8.1). No new persisted entry or message shapes: session changes cover the omp pass (stencil) provider, its priority/ultrafast service tiers, the WebSocket delta tunnel and a cached model catalog; audio content blocks already existed in 19.7.1. Extension API unchanged; pi-utils dirs only adds getModelCatalogCachePath. Bridge imports (getAgentDir, getSessionsDir, getActiveProfile, VERSION, extension events, registerCommand, registerProvider) unaffected.",
+    "source": "installed by the user via omp update before this refresh; not modified",
+    "fork_status": "custom fork not built, installed or modified",
+    "interrupted_19_7_1_update": "an earlier 19.7.1 update stopped after pushing Funes update-stable1971 (upstream cuda merge, approved by the user); the user then hand-raised the live bridge's OMP_VERSION to 19.7.1. This refresh builds on that Funes branch and supersedes the rest"
+  },
+  "omp_update_used": true,
+  "funes": {
+    "branch": "update-stable1981",
+    "revision": "e361c0e4cc0760909b5e270e456080e544a83a7d",
+    "docs_commit": "ca9143d",
+    "upstream_main": "3d02a04 (no newer commits; merged in update-stable1971 24fddab)",
+    "base": "update-stable1971 (ecbeafe)",
+    "fork_fixes": [],
+    "cargo_update_packages": 5,
+    "omp_reader": {
+      "snapshot_sources": 1472,
+      "before_b05427ff": {
+        "complete": 1284,
+        "incomplete_turn": 93,
+        "missing_session_header": 56,
+        "unknown_content_schema": 32,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "after_e361c0e4": {
+        "complete": 1284,
+        "incomplete_turn": 93,
+        "missing_session_header": 56,
+        "unknown_content_schema": 32,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "note": "identical per-source outcomes; a real OMP 19.8.1 transcript (this update session) has only shapes the 19.7.0 build already reads"
+    },
+    "tests": {
+      "passed": 493,
+      "suites": 47,
+      "install_script": "scripts/test-install.sh passes under /bin/sh in a clean environment"
+    },
+    "fmt": "pass",
+    "clippy": "pass, no warnings (default and onnx)",
+    "installed_executable": "/home/tmoney/.local/lib/funes-source/e361c0e4cc0760909b5e270e456080e544a83a7d/funes",
+    "sha256": "65d46a2ba23b935f52e5ab4367f5339f87d7492b9504b54d8c251ee7b4707b3e",
+    "capabilities_revision_verified": true,
+    "probe_builds": "all probes ran against e361c0e4cc0760909b5e270e456080e544a83a7d (bun scripts/build-funes.ts output, installed before the run)",
+    "semantic_memory_copy": "a copy of ~/.omp-funes-bridge (21,070 chunks, 1,344 sessions) was appended by e361c0e4 with a real 19.8.1 transcript (1 chunk) and recalled; b05427ff recalled the same top hits from the result (1.4 s vs 10.1 s)"
+  },
+  "bridge": {
+    "pi_utils": "19.8.1",
+    "coding_agent_peer": "19.8.1",
+    "includes": "main (7aed66a, update-stable1970) with OMP 19.8.1 and Funes e361c0e4 pins; the interrupted update-stable1971 bridge changes were never committed and are superseded",
+    "tests_passed": 4,
+    "native_root_resolution_cases": 8,
+    "installer_safeguards": {
+      "staleBuildRejectedBeforeWrites": true,
+      "repeatableInstall": true,
+      "repeatableRemoval": true,
+      "unrelatedMcpAndBackendPreserved": true,
+      "transcriptsAndDerivedMemoryPreserved": true,
+      "symlinkAgentWorks": true,
+      "externalSourceSymlinkNotEnrolled": true,
+      "customRootsRequireEnrollment": true,
+      "conflictingOwnershipRejected": true
+    },
+    "benchmark": {
+      "fixtureSessions": 12,
+      "sessions": 12,
+      "sources": 12,
+      "completedMessages": 48,
+      "chunks": 48,
+      "backfillMs": 33230.469260000005,
+      "duringBackfillMs": 263.4002119999999,
+      "pendingAtArrivalCoverage": 12,
+      "warmUpdateMs": 9835.654828000006,
+      "reopenMs": 311.55394500000693,
+      "maxIndexerRssKiB": 293052,
+      "maxFunesRssKiB": 293052,
+      "maxBridgeRssBytes": 93839360,
+      "eventLoopP95Ms": 0.102079,
+      "eventLoopP99Ms": 0.392959,
+      "events": 35,
+      "note": "PROBE_SESSIONS=9 PROBE_MESSAGES=4 with stock OMP 19.8.1 and Funes e361c0e4 at 1-min load 2.56 before (1.81 after) on 16 CPUs. The load gate (1-min load > 13.6, or os.freemem < 1 GiB) did not trigger: load stayed below 13.6 and Bun reported about 14.4 GiB free. maxFunesRssKiB equals maxIndexerRssKiB, so no outside Funes process was counted this time. backfillMs is the slow mode of the bimodal backfill recorded at SPEC.md:586. A repeat on a fresh root (/tmp/bridge1981-bench2) gave backfillMs 33327.5, duringBackfillMs 262.7, warmUpdateMs 9838.1, reopenMs 320.4, maxIndexerRssKiB 252740, events 35. A diagnostic trace that only appends to the parent mid-index (/tmp/bridge1981-diag2.log) showed the child receipt as complete=false, issues [\"provenance-changed\"], which scheduler.ts:222-223 retries after 30 s. With no append (/tmp/bridge1981-diag.log), all 12 sources were current at 3.04 s. The indexer stayed far below the 1 GiB limit."
+    },
+    "startup": "EXISTING_INDEX_STARTUP_PASS",
+    "searchable": {
+      "reopen": "searchableMs 982.3, attempts 3, pendingArchiveSources 0",
+      "running": "searchableMs 5669.7, attempts 22, pendingArchiveSources 0 (runner stopped with SIGTERM, exit 143; its last status was phase current, operation idle, pending 0)"
+    },
+    "native_mcp_live_reader": "PATCHED_NATIVE_MCP_LIVE_READER_PASS",
+    "lifecycle": {
+      "complete": "LIFECYCLE_COMPLETE_PASS; observations [{\"event\":\"message_end\",\"persisted\":true},{\"event\":\"turn_end\",\"persisted\":true},{\"event\":\"filesystem\",\"persisted\":true,\"aborted\":false}]",
+      "abort": "LIFECYCLE_ABORT_PASS; observations [{\"event\":\"message_end\",\"persisted\":false},{\"event\":\"turn_end\",\"persisted\":true},{\"event\":\"filesystem\",\"persisted\":true,\"aborted\":true}]"
+    },
+    "faults": "partial tail (\"incomplete final JSONL record\"), idempotence, concurrent writer exit 75, live reader during writer, interrupted recovery and final-arrival recovery all passed (separate 5-session fixture root of 8 sessions; scanner mixed; recursion chunks 272/274/276; final chunks 276)",
+    "retries": "6 automatic attempts (attemptTimesMs 3, 5033, 20068, 50109, 110163, 230237, then 242245 for the manual retry), persistent failure surfaced (1 failure transition before the manual retry), manual retry works",
+    "isolation": "All probe roots, agent dirs, memory homes, HOME and HF_HOME were under fresh /tmp/bridge1981-* directories via env -i with DO_NOT_TRACK=1 (wrapper /tmp/bridge1981-run.sh; HF_HOME seeded with only the three Funes models). The final /proc scan, including environ for every readable process, found no process with HOME=/tmp/bridge1981-home and no bridge1981 path in any command line; pgrep -af bridge1981 was empty. /tmp/bridge1981-* left in place for the parent to clean up.",
+    "runbook_deviation": "The fixture step ran without --no-tools, as in the runbook. Native and lifecycle RPC stdin were held open by /tmp/bridge1981-drive.py, which stops at the pass marker and then sends SIGTERM to the process group, so the reported exit is 143 for lifecycle and 0 for native. Both lifecycle runs emitted the known message_end extension_error before passing: complete gave 'message_end must not be used as a durable barrier\\n\\ntrue !== false\\n', abort gave 'handler timed out after 30000ms'. Extra runs outside the runbook: roots.ts again on /tmp/bridge1981-roots2 only to count cases (8); a benchmark repeat on /tmp/bridge1981-bench2; and two read-only Scheduler trace scripts (/tmp/bridge1981-diag.ts and diag2.ts on /tmp/bridge1981-diag and /tmp/bridge1981-diag2) to explain the 33 s backfill.",
+    "probe_changes": []
+  },
+  "actomasto": {
+    "branch": "update-stable1981",
+    "commit": "d63865d",
+    "tests_passed": 434,
+    "funes_revision": "e361c0e4cc0760909b5e270e456080e544a83a7d",
+    "lock_changed": false
+  },
+  "hugging_face_publishing": false,
+  "memory_uploads_or_remote_binding": false
+}

@@ -111,12 +111,12 @@ verification records below are not evidence for this new cutover.
 
 ### Pinned build
 
-- OMP `19.7.0`, upstream commit `3f8bb10314` (stable release tag `v19.7.0`),
+- OMP `19.8.1`, upstream commit `9c981a2d0d` (stable release tag `v19.8.1`),
   installed as the stock upstream release binary; the custom OMP fork is no
   longer installed.
 - Funes is pinned by the full committed SHA in `src/config.ts` (`FUNES_REVISION`).
   The maintained source is `https://github.com/audiodude/funes.git`; revision
-  `b05427ffdfc9d46884604d6b697d54ee24ec3b58` is the required build revision.
+  `e361c0e4cc0760909b5e270e456080e544a83a7d` is the required build revision.
   Build it using the commands below or `bun run build:funes`.
   Build and installer require machine capabilities reporting that exact SHA,
   protocol 1, `actomasto-v1` identity, all three harness schemas, and all
@@ -124,6 +124,28 @@ verification records below are not evidence for this new cutover.
   The installer records the executable SHA-256; replacement of that executable
   stops indexing until an explicit reinstall.
 - Build toolchain: Bun `1.4.5` (the system Bun), LLD, Linux x86-64.
+The December 17 stable 19.8.1 refresh follows the user's own `omp update` to
+the stock v19.8.1 release binary (sha256 matches the release asset digest). An
+earlier 19.7.1 update stopped after pushing Funes `update-stable1971` (the
+upstream `cuda` backend merge, which the user approved); the user then raised
+the live bridge's `OMP_VERSION` to 19.7.1 by hand. This refresh builds on that
+Funes branch, refreshes its lock (5 entries) and supersedes the rest. Bridge
+dependencies match 19.8.1; the extension API is unchanged and `pi-utils` dirs
+only adds `getModelCatalogCachePath`. OMP 19.8.0 and 19.8.1 persist no new
+entry or message shapes (their session changes cover the omp pass `stencil`
+provider, its service tiers, the delta tunnel and a cached model catalog), so
+Funes needs no reader change. On one 1,472-source snapshot both Funes builds
+report identical outcomes; on a copy of the live memory the new build indexed
+and recalled a real 19.8.1 transcript, and the previous build recalled the same
+hits. Bridge tests (4), 8 root-resolution cases, backfill/warm/reopen (12
+sessions: backfill 33.2 s, the slow mode of the known bimodal backfill, repeated
+at 33.3 s and 3.0 s without the mid-index append; warm update 9.8 s, reopen
+0.3 s), existing-index startup, searchable reopen/running, native MCP live
+reader, completed/aborted durable-turn lifecycle, faults, retries and all 9
+installer safeguards passed against the stock binary with `DO_NOT_TRACK=1`.
+Funes passed all 493 tests; Actomasto passed 434 tests with an unchanged lock.
+Evidence: `verification/stable1981.json`. Assisted by Claude.
+
 
 The December 15 stable 19.7.0 refresh follows the user's own `omp update` to
 the stock v19.7.0 release binary (sha256 matches the release asset digest).
