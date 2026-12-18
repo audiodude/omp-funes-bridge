@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-18",
+  "assistance": "Claude",
+  "omp": {
+    "version": "19.8.2",
+    "build": "stock upstream v19.8.2 release binary installed by the user with omp update",
+    "upstream_tag_commit": "e3b95344b3",
+    "checks": {
+      "binary": {
+        "version": "omp/19.8.2",
+        "sha256": "785fbbe9463831d1e5848def84c1f14d5170698347b7f0bb68900c063fcb3c19",
+        "probe_path": "/home/tmoney/.bun/bin/omp (matches the GitHub release asset digest sha256:785fbbe9...)"
+      },
+      "smoke_test": "ok"
+    },
+    "consumer_relevant_changes": "17 commits since v19.8.1. One new persisted shape: a /btw request passed to the main agent is now a custom_message entry with customType btw-inject and attribution user (previously a user message); Funes reads custom_message entries as complete and indexes only user/assistant message text, so these requests are skipped like collab-prompt and skill-prompt. Extension API changes only a doc comment; pi-utils dirs and SessionManager unchanged. MCP servers above 12 tools are now namespaced; funes_bridge has 6 tools, so its tool names are unchanged. Bridge imports (getAgentDir, getSessionsDir, getActiveProfile, VERSION, extension events, registerCommand) unaffected.",
+    "source": "installed by the user via omp update before this refresh; not modified",
+    "fork_status": "custom fork not built, installed or modified"
+  },
+  "omp_update_used": true,
+  "funes": {
+    "branch": "update-stable1982",
+    "revision": "cbedec6b75e701dac1125759df9ffa74c4ddb57f",
+    "docs_commit": "ad66cbf",
+    "upstream_main": "3d02a04 (no newer commits)",
+    "base": "main (ca9143d)",
+    "fork_fixes": [],
+    "cargo_update_packages": 1,
+    "cargo_update": "cc 1.14.0 -> 1.15.0",
+    "omp_reader": {
+      "snapshot_sources": 1478,
+      "before_e361c0e4": {
+        "complete": 1289,
+        "incomplete_turn": 93,
+        "missing_session_header": 57,
+        "unknown_content_schema": 32,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "after_cbedec6b": {
+        "complete": 1289,
+        "incomplete_turn": 93,
+        "missing_session_header": 57,
+        "unknown_content_schema": 32,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "note": "identical per-source outcomes; no live transcript contains btw-inject yet",
+      "btw_inject": "a finished 19.8.1 transcript with an appended btw-inject custom_message and assistant reply reads as complete under both builds"
+    },
+    "tests": {
+      "passed": 493,
+      "suites": 47,
+      "install_script": "scripts/test-install.sh passes under /bin/sh in a clean environment"
+    },
+    "fmt": "pass",
+    "clippy": "pass, no warnings (default and onnx)",
+    "installed_executable": "/home/tmoney/.local/lib/funes-source/cbedec6b75e701dac1125759df9ffa74c4ddb57f/funes",
+    "sha256": "729b87bbe6494a293e5541636d046a5d3f151810be56f305fa9412a6c4acedcf",
+    "probe_builds": "all probes ran against cbedec6b75e701dac1125759df9ffa74c4ddb57f (bun scripts/build-funes.ts output, installed before the run)",
+    "semantic_memory_copy": "a copy of ~/.omp-funes-bridge (21,109 chunks, 1,349 sessions) was appended by cbedec6b with the btw-inject transcript (1 chunk: the assistant reply; the btw-inject text is excluded); e361c0e4 recalled the same top hits from the result"
+  },
+  "bridge": {
+    "pi_utils": "19.8.2",
+    "coding_agent_peer": "19.8.2",
+    "includes": "main (e2f4549, update-stable1981) with OMP 19.8.2 and Funes cbedec6b pins",
+    "tests_passed": 4,
+    "native_root_resolution_cases": 8,
+    "installer_safeguards": {
+      "staleBuildRejectedBeforeWrites": true,
+      "repeatableInstall": true,
+      "repeatableRemoval": true,
+      "unrelatedMcpAndBackendPreserved": true,
+      "transcriptsAndDerivedMemoryPreserved": true,
+      "symlinkAgentWorks": true,
+      "externalSourceSymlinkNotEnrolled": true,
+      "customRootsRequireEnrollment": true,
+      "conflictingOwnershipRejected": true
+    },
+    "benchmark": {
+      "fixtureSessions": 12,
+      "sessions": 12,
+      "sources": 12,
+      "completedMessages": 48,
+      "chunks": 48,
+      "backfillMs": 33913.774196000006,
+      "duringBackfillMs": 223.79235599999993,
+      "pendingAtArrivalCoverage": 12,
+      "warmUpdateMs": 9518.054231999995,
+      "reopenMs": 711.0652340000015,
+      "maxIndexerRssKiB": 285836,
+      "maxFunesRssKiB": 285836,
+      "maxBridgeRssBytes": 96292864,
+      "eventLoopP95Ms": 1.063935,
+      "eventLoopP99Ms": 2.514943,
+      "events": 35,
+      "note": "PROBE_SESSIONS=9 PROBE_MESSAGES=4 with stock OMP 19.8.2 and Funes cbedec6b on 16 CPUs. Load averages (1/5/15 min) were 4.93/10.93/7.63 before and 10.45/11.41/7.95 after; a Funes cargo test was compiling on the same host at the same time. The 1-min load stayed below 13.6 and the run finished normally, so the load gate did not trigger; free memory was not checked separately. The 1-min load just before the benchmark (4.93) was above stable1981's 2.56, and the 15-min average was 7.63; the 5-min average (10.93) suggests the cargo build had been running harder shortly before. backfillMs (33.9 s) is again the slow mode of the bimodal backfill and is close to stable1981 (33.2 s). reopenMs (711 vs 312) and the event-loop p95/p99 (1.06/2.51 vs 0.10/0.39 ms) are higher than stable1981; this is plausibly the concurrent compile load, but that is not confirmed. maxFunesRssKiB equals maxIndexerRssKiB, so no outside Funes process was counted. No repeat benchmark was run. A repeat on a fresh root (/tmp/bridge1982-bench2) after the compile finished, at 1-min load 1.04 before and 0.95 after, gave backfillMs 33276.9, duringBackfillMs 222.7, warmUpdateMs 9839.1, reopenMs 314.8, maxIndexerRssKiB 274648, eventLoopP95Ms 0.102, eventLoopP99Ms 0.404, matching stable1981; the first run's higher reopen and event-loop figures came from the concurrent compile load."
+    },
+    "startup": "EXISTING_INDEX_STARTUP_PASS",
+    "searchable": {
+      "reopen": "searchableMs 1160.6, attempts 3, pendingArchiveSources 0",
+      "running": "searchableMs 5723.1, attempts 20, pendingArchiveSources 0 (runner stopped with SIGTERM, exit 143; its last status was phase current, operation idle, pending 0, scanner unavailable)"
+    },
+    "native_mcp_live_reader": "PATCHED_NATIVE_MCP_LIVE_READER_PASS",
+    "lifecycle": {
+      "complete": "LIFECYCLE_COMPLETE_PASS; observations [{\"event\":\"message_end\",\"persisted\":true},{\"event\":\"turn_end\",\"persisted\":true},{\"event\":\"filesystem\",\"persisted\":true,\"aborted\":false}]",
+      "abort": "LIFECYCLE_ABORT_PASS; observations [{\"event\":\"message_end\",\"persisted\":false},{\"event\":\"turn_end\",\"persisted\":true},{\"event\":\"filesystem\",\"persisted\":true,\"aborted\":true}]"
+    },
+    "faults": "partial tail (\"incomplete final JSONL record\"), idempotence, concurrent writer exit 75, live reader during writer, interrupted recovery and final-arrival recovery all passed (separate 5-session fixture root of 8 sessions; scanner mixed; recursion chunks 272/274/276; final chunks 276; runtime about 34 s)",
+    "retries": "6 automatic attempts (attemptTimesMs 4, 5035, 20069, 50118, 110168, 230239, then 242257 for the manual retry), persistent failure surfaced (1 failure transition before the manual retry), manual retry works",
+    "isolation": "All probe roots, agent dirs, memory homes, HOME and HF_HOME were under fresh /tmp/bridge1982-* directories, run through env -i with DO_NOT_TRACK=1 (wrapper /tmp/bridge1982-run.sh; HF_HOME pre-seeded with the three Funes models). The final /proc scan of environ for every readable process found no process with HOME=/tmp/bridge1982-home and no bridge1982 path in any command line; environ was unreadable for other users' processes, which the probes never ran as. pgrep -af bridge1982 was empty, so there were no stragglers to kill. /tmp/bridge1982-* is left in place for the parent to clean up.",
+    "runbook_deviation": "The fixture step ran without --no-tools, as in the runbook. Native and lifecycle RPC stdin were held open by /tmp/bridge1982-drive.py, which stops at the pass marker and then sends SIGTERM to the process group, so the reported exit is 143 for lifecycle and 0 for native. Both lifecycle runs emitted the known message_end extension_error before passing: complete gave 'message_end must not be used as a durable barrier\\n\\ntrue !== false\\n', abort gave 'handler timed out after 30000ms'. Install ran before retries in the same shell call (they are independent; both used /tmp/bridge1982-fixture/fixture.jsonl, copied from /tmp/bridge1982-main/archive/project-0/2026-12-18T12-59-14-318Z_01a2893c-360e-77a3-8a88-f973a381edf6.jsonl). There were no extra or diagnostic runs and no probe reruns. Extra run outside the runbook: one benchmark repeat on /tmp/bridge1982-bench2 at low load.",
+    "probe_changes": []
+  },
+  "actomasto": {
+    "branch": "update-stable1982",
+    "commit": "eff6f2f",
+    "tests_passed": 434,
+    "funes_revision": "cbedec6b75e701dac1125759df9ffa74c4ddb57f",
+    "lock_changed": false
+  },
+  "hugging_face_publishing": false,
+  "memory_uploads_or_remote_binding": false
+}
