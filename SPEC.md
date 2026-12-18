@@ -124,6 +124,7 @@ verification records below are not evidence for this new cutover.
   The installer records the executable SHA-256; replacement of that executable
   stops indexing until an explicit reinstall.
 - Build toolchain: Bun `1.4.5` (the system Bun), LLD, Linux x86-64.
+
 The December 17 stable 19.8.1 refresh follows the user's own `omp update` to
 the stock v19.8.1 release binary (sha256 matches the release asset digest). An
 earlier 19.7.1 update stopped after pushing Funes `update-stable1971` (the
@@ -144,8 +145,17 @@ at 33.3 s and 3.0 s without the mid-index append; warm update 9.8 s, reopen
 reader, completed/aborted durable-turn lifecycle, faults, retries and all 9
 installer safeguards passed against the stock binary with `DO_NOT_TRACK=1`.
 Funes passed all 493 tests; Actomasto passed 434 tests with an unchanged lock.
-Evidence: `verification/stable1981.json`. Assisted by Claude.
 
+The local bridge wiring, Funes executable, collector and briefing unit paths
+and source-refresh wrapper were switched to the updated builds. The Actomasto
+units and the source-refresh timer stay stopped and disabled, as the user
+chose; one manual source refresh succeeded (1,508 sources). The new Funes
+answered a live recall; a live bridge run caught up the 8 sources the
+hand-pinned 19.7.1 extension had refused under 19.8.1, reached `current` and
+indexed this 19.8.1 session with a complete receipt, and a fresh 19.8.1 OMP
+session started the new Funes MCP server. No Hugging Face release artifacts
+were deployed and no memory was published. Evidence:
+`verification/stable1981.json`. Assisted by Claude.
 
 The December 15 stable 19.7.0 refresh follows the user's own `omp update` to
 the stock v19.7.0 release binary (sha256 matches the release asset digest).
