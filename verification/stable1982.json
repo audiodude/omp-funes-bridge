@@ -120,5 +120,24 @@
     "lock_changed": false
   },
   "hugging_face_publishing": false,
-  "memory_uploads_or_remote_binding": false
+  "memory_uploads_or_remote_binding": false,
+  "activation": {
+    "bridge_reinstalled": true,
+    "funes_bin": "/home/tmoney/.local/lib/funes-source/cbedec6b75e701dac1125759df9ffa74c4ddb57f/funes",
+    "other_mcp_entries_unchanged": true,
+    "actomasto_units": "update-stable1982 worktree; actomasto.service, funes-source-refresh.timer and both briefing timers left stopped and disabled (paused by the user)",
+    "source_refresh": {
+      "result": "success (one manual run of ~/.local/lib/funes-source/refresh-actomasto), coverage current",
+      "sources": 1514
+    },
+    "live_recall": true,
+    "fresh_session_spawned_new_funes_mcp": true,
+    "fresh_session_note": "an omp --mode rpc --no-session start (no prompt) loaded the 19.8.2 bridge extension, made OMP spawn the cbedec6b funes mcp and its footer reached Funes current; this session's own pre-switch e361c0e4 funes mcp kept running",
+    "live_bridge_run": "bun src/cli.ts run for 600 s reached phase current with 0 pending (63 unchanged sources remain incomplete: truncated or not a transcript); this 19.8.2 session indexed with a complete receipt and a live recall returned it",
+    "memory": {
+      "status": "funes status reports 21,192 chunks, 1,352 sessions"
+    },
+    "briefings_sent": false,
+    "backups": "~/.local/state/omp-funes-updates/stable1982/"
+  }
 }

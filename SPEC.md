@@ -143,8 +143,16 @@ concurrent compile load, repeated at low load as 33.3 s, 9.8 s and 0.3 s),
 existing-index startup, searchable reopen/running, native MCP live reader,
 completed/aborted durable-turn lifecycle, faults, retries and all 9 installer
 safeguards passed against the stock binary with `DO_NOT_TRACK=1`. Funes passed
-all 493 tests; Actomasto passed 434 tests with an unchanged lock. Evidence:
-`verification/stable1982.json`. Assisted by Claude.
+all 493 tests; Actomasto passed 434 tests with an unchanged lock.
+
+The local bridge wiring, Funes executable, collector and briefing unit paths
+and source-refresh wrapper were switched to the updated builds. The Actomasto
+units and the source-refresh timer stay stopped and disabled, as the user
+chose; one manual source refresh succeeded (1,514 sources). A live bridge run
+reached `current` and indexed this 19.8.2 session with a complete receipt, the
+new Funes recalled it, and a fresh 19.8.2 OMP session started the new Funes
+MCP server. No Hugging Face release artifacts were deployed and no memory was
+published. Evidence: `verification/stable1982.json`. Assisted by Claude.
 
 The December 17 stable 19.8.1 refresh follows the user's own `omp update` to
 the stock v19.8.1 release binary (sha256 matches the release asset digest). An
