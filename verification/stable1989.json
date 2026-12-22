@@ -120,5 +120,24 @@
     "lock_changes": "pygments 2.21.0 -> 2.21.1"
   },
   "hugging_face_publishing": false,
-  "memory_uploads_or_remote_binding": false
+  "memory_uploads_or_remote_binding": false,
+  "activation": {
+    "bridge_reinstalled": true,
+    "funes_bin": "/home/tmoney/.local/lib/funes-source/222729b5f49921b317efb992d78384d78b2c68df/funes",
+    "other_mcp_entries_unchanged": true,
+    "actomasto_units": "update-stable1989 worktree; actomasto.service, funes-source-refresh.timer and both briefing timers left stopped and disabled (paused by the user)",
+    "source_refresh": {
+      "result": "success (one manual run of ~/.local/lib/funes-source/refresh-actomasto), coverage current",
+      "sources": 1535
+    },
+    "live_recall": true,
+    "fresh_session_spawned_new_funes_mcp": true,
+    "fresh_session_note": "an omp --mode rpc --no-session start (no prompt) loaded the 19.8.9 bridge extension and its footer reached Funes current; the 222729b5 funes mcp was spawned under the shared omp __omp_worker_daemon (OMP 19.8.9 shares stdio MCP servers) and outlived the RPC session",
+    "live_bridge_run": "bun src/cli.ts run, cut at 120 s by the tool deadline, reached phase current with 0 pending (68 unchanged sources remain incomplete: truncated or not a transcript); writer-busy contention with the concurrent fresh session was retained and converged. A following run --once gave this 19.8.9 session a complete receipt and a live recall returned it. Its two subagent transcripts report provenance-changed while the parent session is still appending; the 19.8.2 update session child shows the same state settles to complete once the parent stops",
+    "memory": {
+      "status": "funes status reports 21,411 chunks, 1,367 sessions"
+    },
+    "briefings_sent": false,
+    "backups": "~/.local/state/omp-funes-updates/stable1989/"
+  }
 }

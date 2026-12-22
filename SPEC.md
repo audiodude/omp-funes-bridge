@@ -142,7 +142,16 @@ outcomes, and a finished 19.8.9 transcript reads as complete. Bridge tests
 reopen/running, native MCP live reader, completed/aborted durable-turn
 lifecycle, faults, retries and all 9 installer safeguards passed against the
 stock binary with `DO_NOT_TRACK=1`. Funes passed all 493 tests; Actomasto
-passed 434 tests (lock: pygments 2.21.1). Evidence:
+passed 434 tests (lock: pygments 2.21.1).
+
+The local bridge wiring, Funes executable, collector and briefing unit paths
+and source-refresh wrapper were switched to the updated builds. The Actomasto
+units and the source-refresh timer stay stopped and disabled, as the user
+chose; one manual source refresh succeeded (1,535 sources). A live bridge run
+reached `current` and indexed this 19.8.9 session with a complete receipt, the
+new Funes recalled it, and a fresh 19.8.9 OMP session started the new Funes
+MCP server (now under OMP's shared worker daemon). No Hugging Face release
+artifacts were deployed and no memory was published. Evidence:
 `verification/stable1989.json`. Assisted by Claude.
 
 The December 18 stable 19.8.2 refresh follows the user's own `omp update` to
