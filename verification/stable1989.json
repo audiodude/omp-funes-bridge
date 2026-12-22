@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-22",
+  "assistance": "Claude",
+  "omp": {
+    "version": "19.8.9",
+    "build": "stock upstream v19.8.9 release binary installed by the user with omp update",
+    "upstream_tag_commit": "c6884ae630",
+    "checks": {
+      "binary": {
+        "version": "omp/19.8.9",
+        "sha256": "9e7bc1217986edbf40c013fa89b41bced3b8befd427bace736d0aa74415108e9",
+        "probe_path": "/home/tmoney/.bun/bin/omp (matches the GitHub release asset digest sha256:9e7bc121...)"
+      },
+      "smoke_test": "ok"
+    },
+    "consumer_relevant_changes": "1,150 commits since v19.8.2. No new persisted session entry types, custom message types or content block types. Persisted additions: an optional titles flag on thinking blocks, compactedAt on tool results, parentEffortCeiling in subagent session init, and model_preset entries that may carry role edits with preset null; the Funes OMP reader indexes none of them. Concurrent omp sessions now share stdio MCP server processes by default; the native MCP live-reader probe passed unchanged. pi-utils dirs unchanged (only format.ts and prompt.ts gained helpers); discoverMCPServers and SessionManager still exported; the extension API changes only doc comments. Bridge imports (getAgentDir, getSessionsDir, getActiveProfile, VERSION, extension events, registerCommand) unaffected.",
+    "source": "installed by the user via omp update before this refresh; not modified",
+    "fork_status": "custom fork not built, installed or modified"
+  },
+  "omp_update_used": true,
+  "funes": {
+    "branch": "update-stable1989",
+    "revision": "222729b5f49921b317efb992d78384d78b2c68df",
+    "docs_commit": "528f5af",
+    "upstream_main": "3d02a04 (no newer commits)",
+    "base": "main (ad66cbf)",
+    "fork_fixes": [],
+    "cargo_update_packages": 11,
+    "cargo_update": "block-buffer 0.12.3, generator 0.8.17, libc 0.2.192, openssl 0.10.83, openssl-sys 0.9.119, rangemap 1.10.0, rmcp 3.17.0, rmcp-macros 3.17.0, rustix 1.1.7, smallvec 1.16.7, tokio 1.55.0",
+    "omp_reader": {
+      "snapshot_sources": 1498,
+      "before_cbedec6b": {
+        "complete": 1304,
+        "incomplete_turn": 93,
+        "missing_session_header": 62,
+        "unknown_content_schema": 32,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "after_222729b5": {
+        "complete": 1304,
+        "incomplete_turn": 93,
+        "missing_session_header": 62,
+        "unknown_content_schema": 32,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "note": "identical per-source outcomes",
+      "omp_1989_transcript": "a finished transcript written by OMP 19.8.9 (35 records) reads as complete under both builds"
+    },
+    "tests": {
+      "passed": 493,
+      "suites": 47,
+      "install_script": "scripts/test-install.sh passes under /bin/sh in a clean environment"
+    },
+    "fmt": "pass",
+    "clippy": "pass, no warnings (default and onnx)",
+    "installed_executable": "/home/tmoney/.local/lib/funes-source/222729b5f49921b317efb992d78384d78b2c68df/funes",
+    "sha256": "c549119cd344d13fb9bf751e44c1454449b34f2a7271490d021b384b3b918909",
+    "probe_builds": "all probes ran against 222729b5f49921b317efb992d78384d78b2c68df (bun scripts/build-funes.ts output, installed before the run)"
+  },
+  "bridge": {
+    "pi_utils": "19.8.9",
+    "coding_agent_peer": "19.8.9",
+    "includes": "main (3422a1f, update-stable1982) with OMP 19.8.9 and Funes 222729b5 pins",
+    "tests_passed": 4,
+    "native_root_resolution_cases": 8,
+    "installer_safeguards": {
+      "staleBuildRejectedBeforeWrites": true,
+      "repeatableInstall": true,
+      "repeatableRemoval": true,
+      "unrelatedMcpAndBackendPreserved": true,
+      "transcriptsAndDerivedMemoryPreserved": true,
+      "symlinkAgentWorks": true,
+      "externalSourceSymlinkNotEnrolled": true,
+      "customRootsRequireEnrollment": true,
+      "conflictingOwnershipRejected": true
+    },
+    "benchmark": {
+      "fixtureSessions": 12,
+      "sessions": 12,
+      "sources": 12,
+      "completedMessages": 48,
+      "chunks": 48,
+      "backfillMs": 33929.988894,
+      "duringBackfillMs": 325.0286249999999,
+      "pendingAtArrivalCoverage": 12,
+      "warmUpdateMs": 9870.738064000005,
+      "reopenMs": 318.05459300000075,
+      "maxIndexerRssKiB": 292688,
+      "maxFunesRssKiB": 324748,
+      "maxBridgeRssBytes": 85458944,
+      "eventLoopP95Ms": 0.127935,
+      "eventLoopP99Ms": 0.491775,
+      "events": 35,
+      "note": "PROBE_SESSIONS=9 PROBE_MESSAGES=4 with stock OMP 19.8.9 and Funes 222729b5 on 16 CPUs. Load averages (1/5/15 min) were 5.95/8.92/5.90 before and 4.61/8.19/5.80 after, and the run took about 45 s. A Funes 'cargo test --profile ci --no-fail-fast' (pid 2794359) was running on the host at the same time. Memory right after the run: 698 MiB free, 16011 MiB available, 6510 MiB swap used. backfillMs (33.9 s) is again the slow mode and almost the same as stable1982 (33.9 s). reopenMs (318 vs 711) and event-loop p95/p99 (0.13/0.49 vs 1.06/2.51) improved compared with stable1982 and are back near stable1981's levels. warmUpdateMs was 9.87 s vs 9.52 s."
+    },
+    "startup": "EXISTING_INDEX_STARTUP_PASS",
+    "searchable": {
+      "reopen": "searchableMs 932.9, attempts 3, pendingArchiveSources 0",
+      "running": "searchableMs 5484.1, attempts 21, pendingArchiveSources 0 (runner stopped with SIGTERM, exit 143; its last status was phase current, operation idle, pending 0, scanner unavailable)"
+    },
+    "native_mcp_live_reader": "PATCHED_NATIVE_MCP_LIVE_READER_PASS (driver exit 0, about 5.5 s; no behavior change seen from 19.8.9's shared stdio MCP servers)",
+    "lifecycle": {
+      "complete": "LIFECYCLE_COMPLETE_PASS; observations [{\"event\":\"message_end\",\"persisted\":true},{\"event\":\"turn_end\",\"persisted\":true},{\"event\":\"filesystem\",\"persisted\":true,\"aborted\":false}]",
+      "abort": "LIFECYCLE_ABORT_PASS; observations [{\"event\":\"message_end\",\"persisted\":false},{\"event\":\"turn_end\",\"persisted\":true},{\"event\":\"filesystem\",\"persisted\":true,\"aborted\":true}]"
+    },
+    "faults": "partial tail (\"incomplete final JSONL record\"), idempotence, concurrent writer exit 75, live reader during writer, interrupted recovery and final-arrival recovery all passed (separate 5-session fixture root holding 8 sessions; scanner mixed; recursion chunks 272/274/276; final chunks 276; runtime about 33 s, 08:12:53 to 08:13:26)",
+    "retries": "6 automatic attempts (attemptTimesMs 4, 5035, 20070, 50119, 110183, 230271, then 242286 for the manual retry), persistent failure surfaced (1 failure transition before the manual retry), manual retry works; runtime about 4 min",
+    "isolation": "All probe roots, agent dirs, memory homes, HOME and HF_HOME were under fresh /tmp/bridge1989-* directories. Everything ran through env -i with DO_NOT_TRACK=1 (wrapper /tmp/bridge1989-run.sh; HF_HOME pre-seeded with the three Funes models). A final /proc scan of environ for every readable process found no process with HOME=/tmp/bridge1989-home. Environ was unreadable for 350 processes belonging to other users, which the probes never ran as. pgrep -af bridge1989 was empty, so there were no stragglers to kill. /tmp/bridge1989-* is left in place for the parent to clean up.",
+    "runbook_deviation": "None in substance. The fixture step ran without --no-tools, as in the runbook. Native and lifecycle RPC stdin were held open by /tmp/bridge1989-drive.py, which stops at the pass marker and then sends SIGTERM to the process group. The reported exit is therefore 0 for native and 143 for both lifecycle runs. Both lifecycle runs emitted the known message_end extension_error before passing: complete gave 'message_end must not be used as a durable barrier\\n\\ntrue !== false\\n', abort gave 'handler timed out after 30000ms'. Install ran after retries in the same shell call. Both used /tmp/bridge1989-fixture/fixture.jsonl, copied from /tmp/bridge1989-main/archive/project-0/2026-12-22T16-10-54-867Z_01a29e85-2213-75a3-bcbf-3312e7a7006b.jsonl. There were no failures and no reruns.",
+    "probe_changes": []
+  },
+  "actomasto": {
+    "branch": "update-stable1989",
+    "commit": "c56e013",
+    "tests_passed": 434,
+    "funes_revision": "222729b5f49921b317efb992d78384d78b2c68df",
+    "lock_changed": true,
+    "lock_changes": "pygments 2.21.0 -> 2.21.1"
+  },
+  "hugging_face_publishing": false,
+  "memory_uploads_or_remote_binding": false
+}

@@ -111,12 +111,12 @@ verification records below are not evidence for this new cutover.
 
 ### Pinned build
 
-- OMP `19.8.2`, upstream commit `e3b95344b3` (stable release tag `v19.8.2`),
+- OMP `19.8.9`, upstream commit `c6884ae630` (stable release tag `v19.8.9`),
   installed as the stock upstream release binary; the custom OMP fork is no
   longer installed.
 - Funes is pinned by the full committed SHA in `src/config.ts` (`FUNES_REVISION`).
   The maintained source is `https://github.com/audiodude/funes.git`; revision
-  `cbedec6b75e701dac1125759df9ffa74c4ddb57f` is the required build revision.
+  `222729b5f49921b317efb992d78384d78b2c68df` is the required build revision.
   Build it using the commands below or `bun run build:funes`.
   Build and installer require machine capabilities reporting that exact SHA,
   protocol 1, `actomasto-v1` identity, all three harness schemas, and all
@@ -124,6 +124,26 @@ verification records below are not evidence for this new cutover.
   The installer records the executable SHA-256; replacement of that executable
   stops indexing until an explicit reinstall.
 - Build toolchain: Bun `1.4.5` (the system Bun), LLD, Linux x86-64.
+
+The December 22 stable 19.8.9 refresh follows the user's own `omp update` to
+the stock v19.8.9 release binary (sha256 matches the release asset digest).
+Funes `222729b5` is the 19.8.2 build with a lock refresh (11 semver bumps,
+including rmcp 3.17.0 and tokio 1.55.0); upstream has no newer commits. OMP
+19.8.9 adds no persisted entry, custom message or content block types since
+19.8.2; its new thinking `titles`, tool-result `compactedAt` and subagent
+`parentEffortCeiling` fields are not indexed. Concurrent sessions now share
+stdio MCP server processes by default; the native live-reader probe passed
+unchanged. Bridge dependencies match 19.8.9 and the extension API changes only
+comments. On one 1,498-source snapshot both Funes builds report identical
+outcomes, and a finished 19.8.9 transcript reads as complete. Bridge tests
+(4), 8 root-resolution cases, backfill/warm/reopen (12 sessions: backfill
+33.9 s, the slow mode of the known bimodal backfill; warm update 9.9 s; reopen
+0.3 s, under concurrent Funes test load), existing-index startup, searchable
+reopen/running, native MCP live reader, completed/aborted durable-turn
+lifecycle, faults, retries and all 9 installer safeguards passed against the
+stock binary with `DO_NOT_TRACK=1`. Funes passed all 493 tests; Actomasto
+passed 434 tests (lock: pygments 2.21.1). Evidence:
+`verification/stable1989.json`. Assisted by Claude.
 
 The December 18 stable 19.8.2 refresh follows the user's own `omp update` to
 the stock v19.8.2 release binary (sha256 matches the release asset digest).
