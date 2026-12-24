@@ -143,8 +143,16 @@ safeguards passed against the stock binary with `DO_NOT_TRACK=1`. The running
 probe took 136 s while indexing paused for compile load, and 5.6 s on a quiet
 host. OMP now asks before enabling text tool calls, so lifecycle probe drivers
 must answer that dialog with "Keep off". Funes passed all 494 tests; Actomasto
-passed 434 with an unchanged lock. Evidence: `verification/stable19814.json`.
-Assisted by Claude.
+passed 434 with an unchanged lock.
+
+The local bridge wiring, Funes executable, collector and briefing unit paths
+and source-refresh wrapper were switched to the updated builds. The Actomasto
+units and the source-refresh timer stay stopped and disabled, as the user
+chose; one manual source refresh succeeded (1,543 sources). A live bridge run
+reached `current`, the new Funes recalled this session, and a fresh 19.8.14 OMP
+session started the new Funes MCP server. No Hugging Face release artifacts
+were deployed and no memory was published. Evidence:
+`verification/stable19814.json`. Assisted by Claude.
 
 The December 22 stable 19.8.9 refresh follows the user's own `omp update` to
 the stock v19.8.9 release binary (sha256 matches the release asset digest).

@@ -152,5 +152,23 @@
     "lock_changed": false
   },
   "hugging_face_publishing": false,
-  "memory_uploads_or_remote_binding": false
+  "memory_uploads_or_remote_binding": false,
+  "activation": {
+    "bridge_reinstalled": true,
+    "funes_bin": "/home/tmoney/.local/lib/funes-source/82692b9047fd07c50612597f50e7249d3e266fb6/funes",
+    "other_mcp_entries_unchanged": true,
+    "actomasto_units": "update-stable19814 worktree; actomasto.service, funes-source-refresh.timer and both briefing timers left stopped and disabled (paused by the user)",
+    "source_refresh": {
+      "result": "success (one manual run of ~/.local/lib/funes-source/refresh-actomasto), coverage current",
+      "sources": 1543
+    },
+    "live_recall": true,
+    "fresh_session_spawned_new_funes_mcp": true,
+    "live_bridge_run": "bun src/cli.ts run, stopped after 100 s, reached phase current with 0 pending; 70 of 1,508 sources remain incomplete (truncated or not a transcript). This update session has a complete receipt and live recall returned it.",
+    "memory": {
+      "status": "funes status reports 21,548 chunks, 1,373 sessions"
+    },
+    "briefings_sent": false,
+    "backups": "~/.local/state/omp-funes-updates/stable19814/"
+  }
 }
