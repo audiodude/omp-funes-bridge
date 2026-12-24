@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-24",
+  "assistance": "Claude",
+  "omp": {
+    "version": "19.8.14",
+    "build": "stock upstream v19.8.14 release binary installed by the user with omp update",
+    "upstream_tag_commit": "b5d5c0788d",
+    "checks": {
+      "binary": {
+        "version": "omp/19.8.14",
+        "sha256": "91383cac9bee60ff5c4c8434a4121766828c4b1e2639c5ef4e0a85637c6a725a",
+        "probe_path": "/home/tmoney/.bun/bin/omp (matches the GitHub release asset digest)"
+      }
+    },
+    "consumer_relevant_changes": "842 commits since v19.8.9. No new entry, custom message or content block types. New persisted fields the strict Funes source reader rejected: restoredMarkup on signed assistant text, errorRequiresCompaction on assistant replies, doses in sampling_change. shakeRewriteAt is stamped only on in-memory projections. Text tool calls are now off by default, so OMP asks before enabling them for a model that writes calls as text; the lifecycle probe's synthetic provider triggers that dialog. pi-utils dirs only gains getSeenDefaultsPath; the extension API gains supportsCatalogRule and optional provider fields.",
+    "source": "installed by the user via omp update before this refresh; not modified",
+    "fork_status": "custom fork not built, installed or modified"
+  },
+  "omp_update_used": true,
+  "funes": {
+    "branch": "update-stable19814",
+    "revision": "82692b9047fd07c50612597f50e7249d3e266fb6",
+    "docs_commit": "67a4a8e",
+    "upstream_main": "3d02a04 (no newer commits)",
+    "base": "main (528f5af)",
+    "fork_fixes": [
+      "2efb71a: accept restoredMarkup, errorRequiresCompaction and sampling doses (OMP 19.8.14)",
+      "82692b9: accept toolResult noop and session_init parentEffortCeiling (already written by OMP 19.8.9; missed in the 19.8.9 refresh)"
+    ],
+    "cargo_update_packages": 12,
+    "cargo_update": "pxfm 0.2.3, siphasher 1.0.6, thiserror 2.0.24, thiserror-impl 2.0.24, uuid 1.30.0, uuid-rng-internal 1.30.0 (new), zstd 0.14.6, zstd-safe 8.5.0, zstd-sys 2.2.1, zune-core 0.5.6, zune-inflate 0.2.56, zune-jpeg 0.5.19",
+    "omp_reader": {
+      "snapshot_sources": 1508,
+      "before_222729b5": {
+        "complete": 1308,
+        "incomplete_turn": 93,
+        "unknown_content_schema": 36,
+        "missing_session_header": 64,
+        "oversized_source": 1,
+        "incomplete_write": 6
+      },
+      "after_82692b90": {
+        "complete": 1312,
+        "incomplete_turn": 93,
+        "missing_session_header": 64,
+        "unknown_content_schema": 32,
+        "oversized_source": 1,
+        "incomplete_write": 6
+      },
+      "note": "four sources moved from unknown_content_schema to complete (two sessions with a noop wait result, two subagents with parentEffortCeiling); all other per-source outcomes identical",
+      "new_field_fixtures": "synthetic transcripts with restoredMarkup, errorRequiresCompaction and doses: unknown_content_schema under 222729b5, complete under 82692b90"
+    },
+    "tests": {
+      "passed": 494,
+      "suites": 47,
+      "install_script": "scripts/test-install.sh passes under /bin/sh in a clean environment"
+    },
+    "fmt": "pass",
+    "clippy": "pass, no warnings (default and onnx)",
+    "installed_executable": "/home/tmoney/.local/lib/funes-source/82692b9047fd07c50612597f50e7249d3e266fb6/funes",
+    "sha256": "4b07d64d50de03d92ac0098db42b5ddea116f995ee24f281153db544eccae1e0",
+    "probe_builds": "all recorded probes ran against 82692b90 (bun scripts/build-funes.ts output, installed before the run)"
+  },
+  "bridge": {
+    "pi_utils": "19.8.14",
+    "coding_agent_peer": "19.8.14",
+    "includes": "main (c148566, update-stable1989) with OMP 19.8.14 and Funes 82692b90 pins",
+    "tests_passed": 4,
+    "native_root_resolution_cases": 8,
+    "installer_safeguards": {
+      "staleBuildRejectedBeforeWrites": true,
+      "repeatableInstall": true,
+      "repeatableRemoval": true,
+      "unrelatedMcpAndBackendPreserved": true,
+      "transcriptsAndDerivedMemoryPreserved": true,
+      "symlinkAgentWorks": true,
+      "externalSourceSymlinkNotEnrolled": true,
+      "customRootsRequireEnrollment": true,
+      "conflictingOwnershipRejected": true
+    },
+    "benchmark": {
+      "fixtureSessions": 12,
+      "sessions": 12,
+      "sources": 12,
+      "completedMessages": 48,
+      "chunks": 48,
+      "backfillMs": 4524.388244,
+      "duringBackfillMs": 244.46852599999988,
+      "pendingAtArrivalCoverage": 12,
+      "warmUpdateMs": 11986.689395999998,
+      "reopenMs": 909.9970929999981,
+      "maxIndexerRssKiB": 277816,
+      "maxFunesRssKiB": 277816,
+      "maxBridgeRssBytes": 78827520,
+      "eventLoopP95Ms": 0.986111,
+      "eventLoopP99Ms": 4.681727,
+      "events": 30,
+      "note": "PROBE_SESSIONS=9 PROBE_MESSAGES=4, stock OMP 19.8.14 and Funes 82692b90, run while the Funes test suite compiled on the same host (1-min load 3.5 before, 11.3 after). An earlier run against the intermediate build 2efb71a3 at lower load gave backfill 3994 ms, warm update 9826 ms, reopen 312 ms."
+    },
+    "startup": "EXISTING_INDEX_STARTUP_PASS",
+    "searchable": {
+      "reopen": "searchableMs 1513.7, attempts 3, pendingArchiveSources 0",
+      "running": "searchableMs 136098 under the Funes compile load: the runner log shows 'Index paused for system contention' until the load ended, which is the designed yield and inside the three-minute target. Three repeats on a quiet host: 5557.7, 5585.7 and 5591.1 ms"
+    },
+    "native_mcp_live_reader": "PATCHED_NATIVE_MCP_LIVE_READER_PASS",
+    "lifecycle": {
+      "complete": "LIFECYCLE_COMPLETE_PASS; message_end persisted false, turn_end true, filesystem true",
+      "abort": "LIFECYCLE_ABORT_PASS; message_end persisted false, turn_end true, filesystem true (aborted)",
+      "note": "the first run timed out because the RPC driver did not answer OMP's new text-tool-call dialog; the driver now answers 'Keep off (recommended)'. The known message_end extension_error still precedes both passes."
+    },
+    "faults": {
+      "partialTail": [
+        "incomplete final JSONL record"
+      ],
+      "idempotent": true,
+      "concurrentWriterExit": 75,
+      "liveReaderDuringWriter": true,
+      "interruptedRecovery": true,
+      "finalArrivalRecovered": true,
+      "scanner": "mixed",
+      "recursionChunks": [
+        272,
+        274,
+        276
+      ],
+      "finalChunks": 276
+    },
+    "retries": {
+      "attemptTimesMs": [
+        4,
+        5035,
+        20070,
+        50112,
+        110173,
+        230246,
+        242256
+      ],
+      "automaticAttempts": 6,
+      "persistentFailure": true,
+      "failureTransitionsBeforeManualRetry": 1,
+      "manualRetryWorks": true
+    },
+    "isolation": "All probe roots, agent dirs, memory homes, HOME and HF_HOME were under /tmp/bridge19814-*; everything ran through env -i with DO_NOT_TRACK=1; no process with the probe HOME was left (two root-owned environs were unreadable).",
+    "runbook_deviation": "RPC driver answers the text-tool-call dialog",
+    "probe_changes": []
+  },
+  "actomasto": {
+    "branch": "update-stable19814",
+    "commit": "00eca4a",
+    "tests_passed": 434,
+    "funes_revision": "82692b9047fd07c50612597f50e7249d3e266fb6",
+    "lock_changed": false
+  },
+  "hugging_face_publishing": false,
+  "memory_uploads_or_remote_binding": false
+}

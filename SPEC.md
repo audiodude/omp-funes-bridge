@@ -111,12 +111,12 @@ verification records below are not evidence for this new cutover.
 
 ### Pinned build
 
-- OMP `19.8.9`, upstream commit `c6884ae630` (stable release tag `v19.8.9`),
+- OMP `19.8.14`, upstream commit `b5d5c0788d` (stable release tag `v19.8.14`),
   installed as the stock upstream release binary; the custom OMP fork is no
   longer installed.
 - Funes is pinned by the full committed SHA in `src/config.ts` (`FUNES_REVISION`).
   The maintained source is `https://github.com/audiodude/funes.git`; revision
-  `222729b5f49921b317efb992d78384d78b2c68df` is the required build revision.
+  `82692b9047fd07c50612597f50e7249d3e266fb6` is the required build revision.
   Build it using the commands below or `bun run build:funes`.
   Build and installer require machine capabilities reporting that exact SHA,
   protocol 1, `actomasto-v1` identity, all three harness schemas, and all
@@ -124,6 +124,27 @@ verification records below are not evidence for this new cutover.
   The installer records the executable SHA-256; replacement of that executable
   stops indexing until an explicit reinstall.
 - Build toolchain: Bun `1.4.5` (the system Bun), LLD, Linux x86-64.
+
+The December 24 stable 19.8.14 refresh follows the user's own `omp update` to
+the stock v19.8.14 release binary (sha256 matches the release asset digest).
+OMP 19.8.14 adds no persisted entry, custom message or content block types, but
+the strict Funes source reader rejected transcripts carrying three new fields
+(`restoredMarkup`, `errorRequiresCompaction` and sampling `doses`) and two that
+19.8.9 already wrote (`noop` tool results and subagent `parentEffortCeiling`;
+the 19.8.9 entry below calls the latter merely not indexed). Funes `82692b90`
+accepts all five as metadata, with a 12-package lock refresh; upstream has no
+newer commits. On one 1,508-source snapshot four rejected transcripts now read
+as complete and every other outcome is unchanged. Bridge dependencies match
+19.8.14. Bridge tests (4), 8 root-resolution cases, backfill/warm/reopen (12
+sessions: 4.5 s, 12.0 s, 0.9 s under concurrent Funes test load),
+existing-index startup, searchable reopen/running, native MCP live reader,
+completed/aborted durable-turn lifecycle, faults, retries and all 9 installer
+safeguards passed against the stock binary with `DO_NOT_TRACK=1`. The running
+probe took 136 s while indexing paused for compile load, and 5.6 s on a quiet
+host. OMP now asks before enabling text tool calls, so lifecycle probe drivers
+must answer that dialog with "Keep off". Funes passed all 494 tests; Actomasto
+passed 434 with an unchanged lock. Evidence: `verification/stable19814.json`.
+Assisted by Claude.
 
 The December 22 stable 19.8.9 refresh follows the user's own `omp update` to
 the stock v19.8.9 release binary (sha256 matches the release asset digest).
