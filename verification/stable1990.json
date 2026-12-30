@@ -163,5 +163,23 @@
     "lock_changed": "anyio 4.16.0 -> 4.17.0"
   },
   "hugging_face_publishing": false,
-  "memory_uploads_or_remote_binding": false
+  "memory_uploads_or_remote_binding": false,
+  "activation": {
+    "bridge_reinstalled": true,
+    "funes_bin": "/home/tmoney/.local/lib/funes-source/bfe3b496fc56cea2c4385c5a29f2863edfdc9109/funes",
+    "other_mcp_entries_unchanged": true,
+    "actomasto_units": "update-stable1990 worktree; actomasto.service, funes-source-refresh.timer and both briefing timers left stopped and disabled (paused by the user)",
+    "source_refresh": {
+      "result": "success (one manual run of ~/.local/lib/funes-source/refresh-actomasto), coverage current",
+      "sources": 1552
+    },
+    "live_recall": true,
+    "fresh_session_spawned_new_funes_mcp": true,
+    "live_bridge_run": "bun src/cli.ts run, stopped after 100 s, reached phase current with 0 pending; 73 of 1,517 sources remain incomplete (truncated or not a transcript). This update session has a complete receipt and live recall returned it.",
+    "memory": {
+      "status": "funes status reports 21,765 chunks, 1,379 sessions"
+    },
+    "briefings_sent": false,
+    "backups": "~/.local/state/omp-funes-updates/stable1990/"
+  }
 }

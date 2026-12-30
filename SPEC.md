@@ -138,7 +138,15 @@ cases, backfill/warm/reopen (12 sessions: 4.4 s, 9.9 s, 0.3 s),
 existing-index startup, searchable reopen/running (0.9 s, 5.7 s), native MCP
 live reader, completed/aborted durable-turn lifecycle, faults, retries and all
 9 installer safeguards passed against the stock binary with `DO_NOT_TRACK=1`.
-Funes passed all 498 tests; Actomasto passed 434 with anyio 4.17.0. Evidence:
+Funes passed all 498 tests; Actomasto passed 434 with anyio 4.17.0.
+
+The local bridge wiring, Funes executable, collector and briefing unit paths
+and source-refresh wrapper were switched to the updated builds. The Actomasto
+units and the source-refresh timer stay stopped and disabled, as the user
+chose; one manual source refresh succeeded (1,552 sources). A live bridge run
+reached `current`, the new Funes recalled this session, and a fresh 19.9.0 OMP
+session started the new Funes MCP server. No Hugging Face release artifacts
+were deployed and no memory was published. Evidence:
 `verification/stable1990.json`. Assisted by Claude.
 
 The December 24 stable 19.8.14 refresh follows the user's own `omp update` to
