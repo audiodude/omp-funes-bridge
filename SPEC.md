@@ -111,12 +111,12 @@ verification records below are not evidence for this new cutover.
 
 ### Pinned build
 
-- OMP `19.8.14`, upstream commit `b5d5c0788d` (stable release tag `v19.8.14`),
+- OMP `19.9.0`, upstream commit `b07ddb6ca5` (stable release tag `v19.9.0`),
   installed as the stock upstream release binary; the custom OMP fork is no
   longer installed.
 - Funes is pinned by the full committed SHA in `src/config.ts` (`FUNES_REVISION`).
   The maintained source is `https://github.com/audiodude/funes.git`; revision
-  `82692b9047fd07c50612597f50e7249d3e266fb6` is the required build revision.
+  `bfe3b496fc56cea2c4385c5a29f2863edfdc9109` is the required build revision.
   Build it using the commands below or `bun run build:funes`.
   Build and installer require machine capabilities reporting that exact SHA,
   protocol 1, `actomasto-v1` identity, all three harness schemas, and all
@@ -124,6 +124,22 @@ verification records below are not evidence for this new cutover.
   The installer records the executable SHA-256; replacement of that executable
   stops indexing until an explicit reinstall.
 - Build toolchain: Bun `1.4.5` (the system Bun), LLD, Linux x86-64.
+
+The December 30 stable 19.9.0 refresh follows the user's own `omp update` to
+the stock v19.9.0 release binary (sha256 matches the release asset digest).
+OMP 19.9.0 adds no persisted entry or content block types, but the strict Funes
+source reader rejected transcripts carrying three new fields: `redefined` tool
+definitions in `requestControls.tools` and `responsesToolControls`, and
+`fileSize` in video metadata. Funes `bfe3b496` accepts them as metadata, merges 9
+upstream commits (`fbec04b0`) and refreshes its lock. On one 1,517-source
+snapshot every outcome is unchanged; no stored session carries the new fields
+yet. Bridge dependencies match 19.9.0. Bridge tests (4), 8 root-resolution
+cases, backfill/warm/reopen (12 sessions: 4.4 s, 9.9 s, 0.3 s),
+existing-index startup, searchable reopen/running (0.9 s, 5.7 s), native MCP
+live reader, completed/aborted durable-turn lifecycle, faults, retries and all
+9 installer safeguards passed against the stock binary with `DO_NOT_TRACK=1`.
+Funes passed all 498 tests; Actomasto passed 434 with anyio 4.17.0. Evidence:
+`verification/stable1990.json`. Assisted by Claude.
 
 The December 24 stable 19.8.14 refresh follows the user's own `omp update` to
 the stock v19.8.14 release binary (sha256 matches the release asset digest).

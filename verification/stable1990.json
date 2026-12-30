@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-30",
+  "assistance": "Claude",
+  "omp": {
+    "version": "19.9.0",
+    "build": "stock upstream v19.9.0 release binary installed by the user with omp update",
+    "upstream_tag_commit": "b07ddb6ca5",
+    "checks": {
+      "binary": {
+        "version": "omp/19.9.0",
+        "sha256": "567e8faef49761125e8ac6e0e6c02b299c2ca38d9d696f151d130da4d577d142",
+        "probe_path": "/home/tmoney/.bun/bin/omp (matches the GitHub release asset digest)"
+      }
+    },
+    "consumer_relevant_changes": "1,036 commits since v19.8.14. No new entry or content block types; one new custom entry, image-evictions (already accepted). New persisted fields the strict Funes source reader rejected: redefined tool definitions in requestControls.tools and responsesToolControls, fileSize in user video metadata. archiveFrames in context snapshots and conversationReadAt in model_usage were already accepted. Extensions can now be reloaded in place; the bridge keeps its state in the factory closure and stops its scheduler on session_shutdown.",
+    "source": "installed by the user via omp update before this refresh; not modified",
+    "fork_status": "custom fork not built, installed or modified"
+  },
+  "omp_update_used": true,
+  "funes": {
+    "branch": "update-stable1990",
+    "revision": "bfe3b496fc56cea2c4385c5a29f2863edfdc9109",
+    "docs_commit": "5cd31a5",
+    "upstream_main": "fbec04b0 (9 new commits, merged)",
+    "base": "main (67a4a8e)",
+    "fork_fixes": [
+      "bfe3b49: accept redefined tool definitions and video fileSize (OMP 19.9.0)"
+    ],
+    "cargo_update": "29 packages, including rmcp 3.17.1, tokio 1.55.1, reqwest 0.13.6, flate2 1.2.0, ureq 3.6.1; sirocco 0.4.3 and tower-http 0.7.1 added",
+    "omp_reader": {
+      "snapshot_sources": 1517,
+      "before_82692b90": {
+        "complete": 1316,
+        "unknown_content_schema": 32,
+        "incomplete_turn": 95,
+        "missing_session_header": 67,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "after_bfe3b496": {
+        "complete": 1316,
+        "unknown_content_schema": 32,
+        "incomplete_turn": 95,
+        "missing_session_header": 67,
+        "incomplete_write": 6,
+        "oversized_source": 1
+      },
+      "note": "every per-source outcome identical; no stored session carries the new fields yet",
+      "new_field_fixtures": "synthetic transcripts with redefined (both carriers) and video fileSize: unknown_content_schema under 82692b90, complete under bfe3b496; archiveFrames, conversationReadAt and image-evictions complete under both"
+    },
+    "tests": {
+      "passed": 498,
+      "suites": 47,
+      "install_script": "scripts/test-install.sh passes under /bin/sh in a clean environment"
+    },
+    "fmt": "pass",
+    "clippy": "pass, no warnings (default and onnx)",
+    "installed_executable": "/home/tmoney/.local/lib/funes-source/bfe3b496fc56cea2c4385c5a29f2863edfdc9109/funes",
+    "sha256": "eb27a334f43e70c471f023b40d65018b6e877e18007cfab86281f96cd9012973",
+    "probe_builds": "all recorded probes ran against bfe3b496 (bun scripts/build-funes.ts output, installed before the run)"
+  },
+  "bridge": {
+    "pi_utils": "19.9.0",
+    "coding_agent_peer": "19.9.0",
+    "includes": "main (0e0b891, update-stable19814) with OMP 19.9.0 and Funes bfe3b496 pins",
+    "tests_passed": 4,
+    "native_root_resolution_cases": 8,
+    "installer_safeguards": {
+      "staleBuildRejectedBeforeWrites": true,
+      "repeatableInstall": true,
+      "repeatableRemoval": true,
+      "unrelatedMcpAndBackendPreserved": true,
+      "transcriptsAndDerivedMemoryPreserved": true,
+      "symlinkAgentWorks": true,
+      "externalSourceSymlinkNotEnrolled": true,
+      "customRootsRequireEnrollment": true,
+      "conflictingOwnershipRejected": true
+    },
+    "benchmark": {
+      "fixtureSessions": 12,
+      "sessions": 12,
+      "sources": 12,
+      "completedMessages": 48,
+      "chunks": 48,
+      "backfillMs": 4365.0496,
+      "duringBackfillMs": 636.3743010000001,
+      "pendingAtArrivalCoverage": 12,
+      "warmUpdateMs": 9884.119078,
+      "reopenMs": 315.11135000000104,
+      "maxIndexerRssKiB": 298152,
+      "maxFunesRssKiB": 298152,
+      "maxBridgeRssBytes": 87388160,
+      "eventLoopP95Ms": 0.159999,
+      "eventLoopP99Ms": 0.609791,
+      "events": 30,
+      "note": "PROBE_SESSIONS=9 PROBE_MESSAGES=4, stock OMP 19.9.0 and Funes bfe3b496, 1-min load about 4 (Actomasto tests and source snapshots ran alongside)"
+    },
+    "startup": "EXISTING_INDEX_STARTUP_PASS",
+    "searchable": {
+      "reopen": {
+        "mode": "reopen",
+        "marker": "search-proof-a2b0b8d9-1606-460f-ba9a-2f3e7a48f4f3",
+        "searchableMs": 895.684458,
+        "attempts": 3,
+        "pendingArchiveSources": 0,
+        "measurement": "Includes native OMP append/startup and a real Funes ranked recall, not just a receipt or index exit"
+      },
+      "running": {
+        "mode": "running",
+        "marker": "search-proof-b4151d18-fa8e-4ce0-badb-cea25b77ede8",
+        "searchableMs": 5666.572993,
+        "attempts": 23,
+        "pendingArchiveSources": 0,
+        "measurement": "Includes native OMP append/startup and a real Funes ranked recall, not just a receipt or index exit"
+      }
+    },
+    "native_mcp_live_reader": "PATCHED_NATIVE_MCP_LIVE_READER_PASS",
+    "lifecycle": {
+      "complete": "LIFECYCLE_COMPLETE_PASS; message_end persisted false, turn_end true, filesystem true",
+      "abort": "LIFECYCLE_ABORT_PASS; message_end persisted false, turn_end true, filesystem true (aborted)",
+      "note": "the known message_end extension_error still precedes both passes"
+    },
+    "faults": {
+      "partialTail": [
+        "incomplete final JSONL record"
+      ],
+      "idempotent": true,
+      "concurrentWriterExit": 75,
+      "liveReaderDuringWriter": true,
+      "interruptedRecovery": true,
+      "finalArrivalRecovered": true,
+      "scanner": "mixed",
+      "recursionChunks": [
+        272,
+        274,
+        276
+      ],
+      "finalChunks": 276
+    },
+    "retries": {
+      "attemptTimesMs": [
+        3,
+        5033,
+        20067,
+        50107,
+        110158,
+        230233,
+        242243
+      ],
+      "automaticAttempts": 6,
+      "persistentFailure": true,
+      "failureTransitionsBeforeManualRetry": 1,
+      "manualRetryWorks": true
+    },
+    "isolation": "All probe roots, agent dirs, memory homes, HOME and HF_HOME were under /tmp/bridge1990-*; everything ran through env -i with DO_NOT_TRACK=1; no process with the probe HOME was left (two root-owned environs were unreadable).",
+    "probe_changes": []
+  },
+  "actomasto": {
+    "branch": "update-stable1990",
+    "commit": "74f5844",
+    "tests_passed": 434,
+    "funes_revision": "bfe3b496fc56cea2c4385c5a29f2863edfdc9109",
+    "lock_changed": "anyio 4.16.0 -> 4.17.0"
+  },
+  "hugging_face_publishing": false,
+  "memory_uploads_or_remote_binding": false
+}
